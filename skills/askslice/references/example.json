@@ -1,0 +1,12 @@
+{
+  "name": "askslice_inspect",
+  "arguments": {
+    "question": "Why is a cart with quantity 0 still charged? cart.ts:2",
+    "files": [
+      {
+        "path": "cart.ts",
+        "text": "export function total(price: number, quantity?: number) {\n  return price * (quantity || 1)\n}\n"
+      }
+    ]
+  }
+}

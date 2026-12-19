@@ -1,0 +1,20 @@
+{
+  "name": "askslice",
+  "version": "0.2.0",
+  "description": "Switch AI assistants without starting over. Carry the latest requirements, preserve work and check code before applying edits.",
+  "skills": "./skills/",
+  "license": "MIT",
+  "interface": {
+    "displayName": "AskSlice",
+    "shortDescription": "Pick up where another AI left off.",
+    "category": "Coding",
+    "defaultPrompt": [
+      "Use AskSlice to give me one message I can paste into my next chat.",
+      "用 AskSlice 接力，我要换一个 AI 继续做。",
+      "Check what changed since this handoff before editing."
+    ]
+  },
+  "author": {
+    "name": "AskSlice contributors"
+  }
+}

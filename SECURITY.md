@@ -1,0 +1,17 @@
+# Security policy
+
+## What the plugin can read
+
+AskSlice lets an AI assistant work with selected text. Local access is read-only by default. The runner can read explicitly selected files, and a local MCP server can read a ZIP or JSON bundle supplied at startup. The HTTP adapter accepts submitted data and does not open project paths on the server.
+
+The tools keep no project state on disk. Applying or undoing an edit returns a copy in memory. A host, installer or shell command can still write files independently. The AI host sees the material sent to it. Review handoff messages before sharing, and keep checkpoints, archives and undo records private.
+
+## Report a vulnerability privately
+
+Use [GitHub Security Advisories for xl374/askslice](https://github.com/xl374/askslice/security/advisories/new) to submit a private report. If the reporting button is unavailable, ask the maintainer to enable private reporting without disclosing any details publicly.
+
+Include the AskSlice version, client, operating system, impact and minimal steps using invented data. Leave out real source files, account details, access tokens and private chat logs. Do not put vulnerability details in a public issue or pull request.
+
+## What to expect
+
+The target time for a first private reply is **[占位]**. The maintainer will acknowledge the report, check which versions are affected and discuss next steps in the private advisory. If a fix is needed, coordinate its release and disclosure there. A first reply does not set a deadline for a fix.

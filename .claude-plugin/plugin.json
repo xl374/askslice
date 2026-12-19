@@ -1,0 +1,15 @@
+{
+  "name": "askslice",
+  "description": "Switch AI assistants without starting over. Carry the latest requirements, preserve work and check code before applying edits.",
+  "version": "0.2.0",
+  "license": "MIT",
+  "mcpServers": {
+    "askslice": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp.cjs"]
+    }
+  },
+  "author": {
+    "name": "AskSlice contributors"
+  }
+}

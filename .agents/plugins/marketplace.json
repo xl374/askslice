@@ -1,0 +1,12 @@
+{
+  "name": "askslice-tools",
+  "interface": { "displayName": "AskSlice" },
+  "plugins": [
+    {
+      "name": "askslice",
+      "source": { "source": "local", "path": "./" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Coding"
+    }
+  ]
+}

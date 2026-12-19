@@ -1,0 +1,16 @@
+{
+  "name": "askslice-tools",
+  "owner": {
+    "name": "AskSlice contributors"
+  },
+  "plugins": [
+    {
+      "name": "askslice",
+      "source": "./",
+      "description": "Switch AI assistants without starting over. Carry the latest requirements, preserve work and check code before applying edits."
+    }
+  ],
+  "metadata": {
+    "description": "Switch AI assistants without starting over. Carry the latest requirements, preserve work and check code before applying edits."
+  }
+}
