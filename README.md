@@ -2,6 +2,8 @@
 
 **Switch AI assistants with your latest instructions, progress and next step in one message.** · [中文介绍和使用方法](README.zh-CN.md)
 
+> Useful? Star this repo ⭐ — a star tells me people are still using it, so I keep maintaining it.
+
 **[Try it in a chat](#i-just-want-to-continue-my-chat-with-another-ai).** You corrected a résumé draft. You helped with a redesign but never led it. The handoff keeps that correction for the next assistant.
 
 ![Handoff note example](docs/images/handoff-note.png)
