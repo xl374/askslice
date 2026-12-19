@@ -12,6 +12,14 @@ A previous assistant reported three passing tests. When you supply the current f
 
 ![Stale check warning](docs/images/stale-check.png)
 
+## Why not just use the AI's own memory
+
+Memory stays with one account. Switch vendor, or open a new window, and it knows nothing about the work before. Memory also records what was said, not whether the files changed since: yesterday's passing tests still read as passing after someone edits the code.
+
+A handoff note is plain text you hold. Give it to any assistant, delete any line, keep it in a file.
+
+If your current assistant already remembers the project, you do not need this. It is for people juggling several assistants who retype the same instructions each time.
+
 ## I write code
 
 **Install the plugin to check file changes, review edits or undo a fix.** Download `AskSlice.zip` from [Releases](https://github.com/xl374/askslice/releases) and extract it into its own folder, or use a Git checkout. Keep that folder in place. With Node.js 20 or later, run this inside it.
