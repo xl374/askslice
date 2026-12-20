@@ -1,5 +1,16 @@
 # One package · 一个安装包
 
+
+## Which hosts accept the plugin
+
+| Host | Plugin form | Text handoff |
+| --- | --- | --- |
+| Codex CLI, Claude Code, Gemini CLI, Qwen Code | Yes, tested | Yes |
+| Editors and clients that load a local MCP server | Yes | Yes |
+| Doubao, ChatGPT, Claude and other phone apps | No, the app offers no local plugin entry | Yes |
+
+A phone app that cannot install the plugin is not a bug. Use the copyable message in either README; the note works in any chat that reads text.
+
 [中文首页](../README.zh-CN.md) · [English](../README.md)
 
 **手机聊天只要一段文字。** 如果只想换一个 AI 继续工作，复制[中文首页第一段可复制的文字](../README.zh-CN.md#我只是想换个-ai-接着聊)，不需要做下面的安装。普通对话不会因此获得读取本地文件或运行程序的权限。

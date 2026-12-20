@@ -30,6 +30,8 @@ node setup.cjs
 
 Choose your clients, confirm their prompts and start a fresh chat. The same package works with Codex CLI, Claude Code, Gemini CLI and Qwen Code. It needs no npm runtime packages or extra model key.
 
+Phone apps such as Doubao, ChatGPT and Claude cannot install local plugins. Their chat still supports the text handoff below.
+
 | Ask your assistant | What happens |
 | --- | --- |
 | “Hand off this fix.” | Save a note and a checkpoint for the selected files. |
