@@ -1,26 +1,31 @@
 ---
-name: Bug report
-about: Report a reproducible problem with AskSlice
+name: Bug report · 使用问题
+about: Tell us which step failed · 告诉我们在哪里卡住了
 title: "[Bug] "
 labels: bug
 ---
 
-For security issues, please use [private reporting](https://github.com/xl374/askslice/security/advisories/new).
+<!--
+请勿上传密钥、真实项目、私人聊天或账号信息。安全漏洞请私下报告。
+Remove secrets, real project data, chats and account details. Report vulnerabilities privately.
+https://github.com/xl374/askslice/security/advisories/new
+-->
 
-## What happened?
+## 客户端和版本 / Client and version
 
-Describe the result you expected and what happened instead.
+<!-- 例如豆包「工作」桌面端、普通聊天、Codex CLI。Include the device and whether you used work mode or chat. -->
 
-## How can we reproduce it?
+## 下载了哪个文件 / Which file and version?
 
-1. Which client and installation method did you use?
-2. What instruction or tool call triggered the problem?
-3. What output did you see?
+<!-- AskSlice-Skill.zip, AskSlice.zip, Source code, SKILL.md, Git checkout or no download. -->
 
-Use a minimal, invented example. Remove private messages, source, keys and personal paths.
+## 哪一步失败 / Which step failed?
 
-## Environment
+<!-- 找不到入口、上传、平台检测、启用、自检、交接或文件操作。Upload, review, activation, self-check, handoff or file tools. -->
 
-- AskSlice version or commit
-- Client and version
-- OS and Node.js version, if applicable
+## 操作步骤和实际结果 / Steps and actual result
+
+<!-- 给出最简步骤和脱敏报错原文；如果运行过“用 AskSlice 自检”，也可贴结果。
+Share minimal steps and the sanitized error. Include any AskSlice self-check result. -->
+
+## 期望结果 / Expected result

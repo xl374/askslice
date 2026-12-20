@@ -2,6 +2,8 @@
 
 **Switch AI assistants with your latest instructions, progress and next step in one message.** · [中文介绍和使用方法](README.zh-CN.md)
 
+**[Download the Agent Skill](https://github.com/xl374/askslice/releases/latest/download/AskSlice-Skill.zip)** · **[Download the coding plugin](https://github.com/xl374/askslice/releases/latest/download/AskSlice.zip)**
+
 > Useful? Star this repo ⭐ — a star tells me people are still using it, so I keep maintaining it.
 
 **[Try it in a chat](#i-just-want-to-continue-my-chat-with-another-ai).** You corrected a résumé draft. You helped with a redesign but never led it. The handoff keeps that correction for the next assistant.
@@ -20,9 +22,15 @@ A handoff note is plain text you hold. Give it to any assistant, delete any line
 
 If your current assistant already remembers the project, you do not need this. It is for people juggling several assistants who retype the same instructions each time.
 
+## I use Doubao Work or another skill host
+
+If your client offers skill uploads, import [AskSlice-Skill.zip](https://github.com/xl374/askslice/releases/latest/download/AskSlice-Skill.zip) directly. After the client finishes its security review, enable `askslice`, select it in a task and say **“Run the AskSlice self-check.”**
+
+The skill can prepare a handoff from visible text. File comparisons require tool access or permission to run the bundled scripts. The self-check uses synthetic data and should say when it could not run. [Import steps, verification limits and troubleshooting](docs/INSTALL.md#doubao-work)
+
 ## I write code
 
-**Install the plugin to check file changes, review edits or undo a fix.** Download `AskSlice.zip` from [Releases](https://github.com/xl374/askslice/releases) and extract it into its own folder, or use a Git checkout. Keep that folder in place. With Node.js 20 or later, run this inside it.
+**Install the plugin to check file changes, review edits or undo a fix.** Download [AskSlice.zip](https://github.com/xl374/askslice/releases/latest/download/AskSlice.zip) and extract it into its own folder, or use a Git checkout. Keep that folder in place. With Node.js 20 or later, run this inside it.
 
 ```sh
 node setup.cjs
@@ -30,7 +38,7 @@ node setup.cjs
 
 Choose your clients, confirm their prompts and start a fresh chat. The same package works with Codex CLI, Claude Code, Gemini CLI and Qwen Code. It needs no npm runtime packages or extra model key.
 
-Phone apps such as Doubao, ChatGPT and Claude cannot install local plugins. Their chat still supports the text handoff below.
+For a chat-only client, use the [copyable message below](#i-just-want-to-continue-my-chat-with-another-ai).
 
 | Ask your assistant | What happens |
 | --- | --- |

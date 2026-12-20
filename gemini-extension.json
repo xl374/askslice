@@ -1,6 +1,6 @@
 {
   "name": "askslice",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Switch AI assistants without starting over. Carry the latest requirements, preserve work and check code before applying edits.",
   "mcpServers": {
     "askslice": {

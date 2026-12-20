@@ -1,4 +1,4 @@
-"""Build AskSlice.zip from a local Git checkout without publishing it."""
+"""Package the full plugin and its standalone Agent Skill from the same checkout."""
 from pathlib import Path, PurePosixPath
 import subprocess
 import sys
@@ -6,6 +6,7 @@ import tempfile
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
+SKILL = "skills/askslice/"
 
 
 def tracked_files() -> list[str]:
@@ -27,28 +28,44 @@ def tracked_files() -> list[str]:
     return sorted(files)
 
 
-def build(out: Path) -> Path:
+def write_archive(target: Path, files: list[str], prefix: str = "") -> None:
+    """Keep paths relative to the selected root, including all skill resources."""
+    names = [path.removeprefix(prefix) for path in files]
+    if len({name.casefold() for name in names}) != len(names):
+        raise ValueError("Ambiguous archive paths")
+    with ZipFile(target, "w") as archive:
+        for path, name in zip(files, names):
+            source = ROOT / path
+            if source.resolve() != source or not source.is_file():
+                raise ValueError(f"Missing or linked source: {path}")
+            entry = ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))
+            entry.create_system = 3
+            entry.external_attr = 0o100644 << 16
+            archive.writestr(entry, source.read_bytes(), compress_type=ZIP_DEFLATED)
+    with ZipFile(target) as archive:
+        if archive.testzip() or archive.namelist() != names:
+            raise ValueError(f"Archive validation failed: {target.name}")
+
+
+def build(out: Path) -> tuple[Path, Path]:
     files = tracked_files()
+    skill_files = [path for path in files if path.startswith(SKILL)]
+    guides = [p for p in skill_files if PurePosixPath(p).name.casefold() == "skill.md"]
+    if guides != [SKILL + "SKILL.md"]:
+        raise ValueError("The standalone skill needs exactly one root SKILL.md")
     out.mkdir(exist_ok=True, parents=True)
-    target = out / "AskSlice.zip"
+    plugin = out / "AskSlice.zip"
+    skill = out / "AskSlice-Skill.zip"
     with tempfile.TemporaryDirectory(dir=out) as temp:
-        staging = Path(temp) / target.name
-        with ZipFile(staging, "w") as archive:
-            for name in files:
-                source = ROOT / name
-                if source.resolve() != source or not source.is_file():
-                    raise ValueError(f"Missing or linked source: {name}")
-                entry = ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))
-                entry.create_system = 3
-                entry.external_attr = 0o100644 << 16
-                archive.writestr(entry, source.read_bytes(), compress_type=ZIP_DEFLATED)
-        with ZipFile(staging) as archive:
-            if archive.testzip() or archive.namelist() != files:
-                raise ValueError("Archive validation failed")
-        staging.replace(target)
-    return target
+        staging = Path(temp)
+        write_archive(staging / plugin.name, files)
+        write_archive(staging / skill.name, skill_files, SKILL)
+        for target in (plugin, skill):
+            (staging / target.name).replace(target)
+    return plugin, skill
 
 
 if __name__ == "__main__":
     directory = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "release"
-    print(build(directory))
+    for archive in build(directory):
+        print(archive)

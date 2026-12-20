@@ -2,6 +2,8 @@
 
 **把最新要求、已完成的工作和下一步放进一条消息，换个 AI 也能接着做。** · [English](README.md)
 
+**[下载技能包 · 豆包「工作」等](https://github.com/xl374/askslice/releases/latest/download/AskSlice-Skill.zip)**　·　**[下载编程客户端安装包](https://github.com/xl374/askslice/releases/latest/download/AskSlice.zip)**
+
 > 觉得有用就点个 ⭐ —— 知道有人在用，我就继续维护。
 
 **[手机上就能试](#我只是想换个-ai-接着聊)**。比如你改简历时特意纠正过“我参与了改版，没有独立负责”。接力条会把这句提醒带给下一个 AI。
@@ -20,9 +22,15 @@
 
 现在的 AI 已经记得你的事，那就不需要它。它服务的是手上四五个 AI 换着用、每次都要重新交代的人。
 
+## 我在豆包「工作」里用
+
+如果能看到「上传技能」，下载 [AskSlice-Skill.zip](https://github.com/xl374/askslice/releases/latest/download/AskSlice-Skill.zip)，保留 ZIP 原样上传。等安全检测结束后启用 `askslice`，在「工作」里选中它，发送 **“用 AskSlice 自检”**。
+
+能读取技能说明就能整理进度。文件变化检测还需要客户端提供工具或允许运行脚本。自检用的是虚构文件，未运行检查时会明确说明。[查看导入步骤、验证范围与排错方法](docs/INSTALL.md#doubao-work)
+
 ## 我是写代码的
 
-**需要检测文件变化、审查代码或撤销修改时，值得装插件。** 从 [Releases](https://github.com/xl374/askslice/releases) 下载 `AskSlice.zip`，解压到独立文件夹并保留它。也可以直接使用克隆的仓库。装好 Node.js 20 或更新版本后，在该目录运行下面的命令。
+**需要检测文件变化、审查代码或撤销修改时，值得装插件。** 下载 [AskSlice.zip](https://github.com/xl374/askslice/releases/latest/download/AskSlice.zip)，解压到独立文件夹并保留它。也可以直接使用克隆的仓库。装好 Node.js 20 或更新版本后，在该目录运行下面的命令。
 
 ```sh
 node setup.cjs --zh
@@ -30,7 +38,7 @@ node setup.cjs --zh
 
 选择编程助手，按提示确认，再打开新对话。同一个包支持 Codex CLI、Claude Code、Gemini CLI 和千问 Qwen Code。无需安装额外的 npm 运行时依赖，也无需给插件提供模型密钥。
 
-豆包、ChatGPT、Claude 等手机 App 不能安装本地插件，请改用下面的文字接力。
+如果只有普通聊天入口，可以直接使用[文字接力](#我只是想换个-ai-接着聊)。
 
 | 直接对助手说 | 它能帮你做什么 |
 | --- | --- |

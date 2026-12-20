@@ -38,6 +38,16 @@ The official MCP client checks stdio, Streamable HTTP and authenticated REST aga
 
 ## Packaging and release
 
-Stage new files before running `python3 scripts/package.py`. It builds `release/AskSlice.zip` from `git ls-files`, excluding `.git*` entries (including `.github/`), ZIP files, `release/` and `node_modules/`. Review tracked files for private data first. Extract the archive into an empty directory, run the tests and demo, and check client discovery with `node setup.cjs --check`.
+Stage new files and review `git ls-files` for private data. Packaging excludes `.git*` paths (including `.github/`), ZIP files, `release/` and `node_modules/`. Run these checks from a local Git checkout.
 
-Before tagging, fill in the release date in [CHANGELOG.md](CHANGELOG.md), commit the synchronized files and confirm CI passes. Pushing a matching `v*` tag triggers the release workflow, which attaches `AskSlice.zip` to the GitHub release.
+```sh
+python3 scripts/package.py
+python3 tests/skill_package.py
+```
+
+- `release/AskSlice.zip` contains the full coding plugin. Extract it in an empty directory, run the tests and demo, and check client discovery with `node setup.cjs --check`.
+- `release/AskSlice-Skill.zip` contains the tracked contents of `skills/askslice/` at the ZIP root. It must have exactly one `SKILL.md`. The package test checks file identity, links and all ten runner tools outside the checkout. It also executes the self-check example from the guide. Keep the example synthetic.
+
+Update [the changelog](CHANGELOG.md) and [the release notes](docs/RELEASE.md) before tagging. Commit the synchronized files and confirm CI passes. Push a tag matching `v` followed by the package version. The release workflow checks the version, tests the plugin and the independent skill archive, then publishes both assets with the release notes.
+
+For a host-specific report, record whether the failure happened during upload, review, activation or execution. Verify changes in the reported host before claiming an end-to-end fix.

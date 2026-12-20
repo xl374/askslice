@@ -1,9 +1,9 @@
 ---
 name: askslice
-description: Pick up where another AI left off, or turn this chat into a pasteable handoff. Preserve the user’s corrections, check which files changed and review edits. Use for “接力”, “换个 AI”, “接着做”, handoff, resume, debugging or undo.
+description: 用 AskSlice 接力、换个 AI 接着做、检查交接后的文件变化或运行技能自检。Hand off work between assistants, resume a task, review code changes or run an AskSlice self-check.
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 # AskSlice
@@ -11,6 +11,24 @@ metadata:
 使用用户的语言。用户说“接力”或“我要换 AI”时，给出一段发到新对话就能继续的短消息。收到进度时直接做下一步。不要让用户挑平台、填表或学命令。
 
 Reply in the user's language. The user should be able to move work to another assistant with one copy and paste. Use the chat you can actually see. A handoff works with no files or installed tools.
+
+## Using an uploaded skill
+
+在豆包「工作」等支持技能的客户端中，优先完成用户要求的工作。只要能读取本说明，就可以根据当前可见内容整理交接消息或继续下一步。无需用户启动本地服务。工具或脚本不可用时，仍可整理文字、审阅用户提供的代码并给出建议。无法验证的文件变化和测试结果必须标明“未验证”。
+
+Use these instructions directly when the host loads the skill. A handoff or a request to continue does not require Node.js. For file tools, use the registered AskSlice tools first. Only use the bundled runner if the host has the script files, permits execution and provides Node.js 20+. Respect host permissions. If neither route is available, work from the visible text and identify any checks you could not run.
+
+### Optional self-check
+
+Only on an explicit request such as “用 AskSlice 自检” or “Run the AskSlice self-check”, report the skill name and version from the metadata above. Use the following synthetic example only. Never open the user's project, install anything or request credentials for a self-check.
+
+1. If no tools or runner are available, say “已读取技能说明，文件检测未运行” in the user's language and stop. Do not simulate a successful check.
+2. Call `askslice_handoff` with exactly the arguments below. Pass only the returned `checkpoint` and `files` set to `[{"path":"sample.txt","text":"B"}]` to `askslice_resume`. For the runner, send each request as JSON on stdin to `node <runner> -` using the `name` and `arguments` fields.
+3. Report file detection as verified only if the result has `verification` equal to `stale` and `changed` equal to `["sample.txt"]`. Otherwise describe the failing step briefly, with no private paths or input data.
+
+```json
+{"goal":"Check handoff","files":[{"path":"sample.txt","text":"A"}],"checks":["reported"]}
+```
 
 ## When the user hands work off
 
@@ -48,7 +66,7 @@ For another handoff, update the note with new decisions and results. Leave super
 
 For a bug, show the relevant location, likely cause, smallest fix and a way to verify it. For ordinary writing, planning or research, skip all code tools.
 
-Use registered AskSlice tools if available. Some hosts prefix tool names. Otherwise the [bundled runner](scripts/ask.cjs) works with Node.js 20+. Its path is relative to this skill file. Run `node <runner> request.json` with an object containing `name` and `arguments`. See [one example](references/example.json) and [the tool reference](references/tools.json). For a local project, omit inline `files` and append a selected ZIP, a JSON bundle, or `--files src/cart.ts tests/cart.ts` from the project root. Never interpolate source text into shell commands.
+Use registered AskSlice tools if available. Some hosts prefix tool names. If permitted and present, the [bundled runner](scripts/ask.cjs) works with Node.js 20+. Its path is relative to this skill file. Run `node <runner> request.json` with an object containing `name` and `arguments`. See [one example](references/example.json) and [the tool reference](references/tools.json). For a local project, omit inline `files` and append a selected ZIP, a JSON bundle, or `--files src/cart.ts tests/cart.ts` from the project root. Never interpolate source text into shell commands.
 
 - The plugin only reads authorized text. Inspect `skipped` on ZIP input and keep the original. Never send a private project to an unapproved server.
 - Locate the issue with `askslice_inspect`. Request precise lines with `askslice_read` or literal matches with `askslice_find`. Work from the current version.

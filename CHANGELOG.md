@@ -3,9 +3,19 @@
 All notable changes to AskSlice are documented here, following
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [0.2.0] - [占位]
+## [0.2.1] - 2026-12-20
 
-<!-- Replace [占位] with the actual release date in YYYY-MM-DD format. -->
+### Added
+
+- A single-skill ZIP for hosts with an Agent Skills upload option, including Doubao Work where available. It uses the same guide, license and tools as the coding plugin.
+- An optional self-check using only a synthetic file, with an explicit outcome when tools are unavailable.
+- Release tests for the standalone ZIP, its self-check and all ten tools, plus a check that the Git tag matches the package version.
+
+### Fixed
+
+- The install guide now distinguishes skill import, local MCP and chat-only use. It previously grouped Doubao Work with ordinary chat. See [issue #1](https://github.com/xl374/askslice/issues/1) for the pending host-specific report.
+
+## [0.2.0] - 2026-12-19
 
 ### Added
 
@@ -18,4 +28,5 @@ All notable changes to AskSlice are documented here, following
 
 - The release process now synchronizes versions from `package.json` and builds `AskSlice.zip` from tracked files for a version tag.
 
+[0.2.1]: https://github.com/xl374/askslice/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/xl374/askslice/releases/tag/v0.2.0

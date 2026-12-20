@@ -18,9 +18,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Verify the tag matches package.json
+        run: node -e "require('node:assert/strict').equal(process.env.GITHUB_REF_NAME, 'v' + require('./package.json').version)"
+      - run: npm run sync && git diff --exit-code
+      - run: npm test
       - run: python3 scripts/package.py
+      - run: python3 tests/skill_package.py
       - uses: softprops/action-gh-release@v2
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          files: release/AskSlice.zip
+          body_path: docs/RELEASE.md
+          files: |
+            release/AskSlice-Skill.zip
+            release/AskSlice.zip
+          overwrite_files: false
           fail_on_unmatched_files: true

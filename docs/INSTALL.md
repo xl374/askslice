@@ -1,21 +1,49 @@
-# One package · 一个安装包
+# Install AskSlice · 安装 AskSlice
 
+[中文首页](../README.zh-CN.md) · [English](../README.md) · [Releases](https://github.com/xl374/askslice/releases)
 
-## Which hosts accept the plugin
+## Pick one download · 选一个下载
 
-| Host | Plugin form | Text handoff |
+| 使用入口 / Where you work | 选择 / Download | 怎么用 / Next step |
 | --- | --- | --- |
-| Codex CLI, Claude Code, Gemini CLI, Qwen Code | Yes, tested | Yes |
-| Editors and clients that load a local MCP server | Yes | Yes |
-| Doubao, ChatGPT, Claude and other phone apps | No, the app offers no local plugin entry | Yes |
+| 豆包「工作」的「上传技能」或其他 Agent Skills 导入入口 | [AskSlice-Skill.zip](https://github.com/xl374/askslice/releases/latest/download/AskSlice-Skill.zip) | 原样上传 ZIP / Import the ZIP directly |
+| Codex CLI, Claude Code, Gemini CLI, Qwen Code | [AskSlice.zip](https://github.com/xl374/askslice/releases/latest/download/AskSlice.zip) | 解压后运行安装命令 / Extract and run setup |
+| Other local MCP hosts | [AskSlice.zip](https://github.com/xl374/askslice/releases/latest/download/AskSlice.zip) | [配置 MCP / Configure MCP](#standard-mcp-configuration) |
+| 普通聊天 / Chat only | 无需下载 / No download | [中文提示词](../README.zh-CN.md#我只是想换个-ai-接着聊) · [English prompt](../README.md#i-just-want-to-continue-my-chat-with-another-ai) |
 
-A phone app that cannot install the plugin is not a bug. Use the copyable message in either README; the note works in any chat that reads text.
+两个下载来自同一份技能源码。选择适合当前客户端的一个即可。GitHub 自动生成的 **Source code** 用于开发，单技能导入请选择名称带 **Skill** 的附件。
 
-[中文首页](../README.zh-CN.md) · [English](../README.md)
+Both archives contain the same skill. A skill importer needs the single root `SKILL.md` in `AskSlice-Skill.zip`. The full plugin and GitHub source archives also include installation files and a second copy of the guide.
 
-**手机聊天只要一段文字。** 如果只想换一个 AI 继续工作，复制[中文首页第一段可复制的文字](../README.zh-CN.md#我只是想换个-ai-接着聊)，不需要做下面的安装。普通对话不会因此获得读取本地文件或运行程序的权限。
+## Doubao Work
 
-**For a chat-only client**, use the [copyable message](../README.md#i-just-want-to-continue-my-chat-with-another-ai). This is a portable conversation instruction. File checks require a host with tools or script execution.
+### 豆包「工作」导入与自检
+
+1. 在[豆包](https://www.doubao.com/)进入「工作」，在技能管理中查找「上传技能」。菜单位置和权限可能因客户端、版本或工作区而异。
+2. 选择 [AskSlice-Skill.zip](https://github.com/xl374/askslice/releases/latest/download/AskSlice-Skill.zip)，保留原始 ZIP。无需在电脑上启动 MCP 服务，也无需在聊天框发送压缩包。
+3. 等待平台安全检测完成，按平台提示启用 `askslice`。如果已有同名技能，先核对来源并备份自己的修改，再决定是否替换。
+4. 新建工作任务，选中 `askslice`，发送 **用 AskSlice 自检**。自检只使用虚构的 `sample.txt`。它不会要求查看项目、上传真实文件或提供密钥。
+5. 试一次交接。发送 **用 AskSlice 接力。我要写一句实习经历，只参与了访谈，别写成项目负责人。下一步压缩到 30 字以内。** 接力条应保留角色限制和下一步。把它粘到新任务，检查助手是否按要求继续。
+
+| 现象 | 如何判断和处理 |
+| --- | --- |
+| 看不到「上传技能」 | 确认当前是「工作」及账号是否开放该入口。只有普通聊天时可用[文字接力](../README.zh-CN.md#我只是想换个-ai-接着聊)。 |
+| 提示找不到 `SKILL.md` 或名称、描述缺失 | 核对文件名为 `AskSlice-Skill.zip`。打开 ZIP 第一层就应看到一个大写的 `SKILL.md`。若客户端要求选择文件夹，解压后选直接包含它的目录。 |
+| 上传成功但无法启用 | 查看安全检测和工作区策略。被明确拦截时保留提示，遵守平台限制。 |
+| 客户端只允许单文件技能 | 在允许导入说明文件时可单独选择 `SKILL.md`。它能指导文字交接，单独上传不会带入脚本或自动注册工具。 |
+| 已读取技能说明，文件检测未运行 | 能做文字接力。文件检测还需要可调用的 AskSlice 工具，或可运行包内脚本的 Node.js 20+ 环境。 |
+| 自检报告 `stale` 和 `sample.txt` | 这表示示例的 A → B 变化被识别。实际项目的测试仍要单独执行。若需核实，可查看客户端提供的工具调用记录。 |
+| 回答没有使用技能 | 确认技能已启用并在当前任务选中。请记录客户端版本、卡住的步骤、报错原文或脱敏截图。 |
+
+**验证范围**　已核对豆包公开界面的技能上传提示，已在本地解压并运行技能包。尚未在登录后的豆包「工作」中完成导入、审核和调用验证。实际问题可在 [#1](https://github.com/xl374/askslice/issues/1) 补充。请删去密钥、私人对话、文件内容和账号信息。
+
+### Instructions for other Agent Skills hosts
+
+Where a client offers **Upload skill**, use the **AskSlice-Skill.zip** asset. If a folder is required, extract the ZIP and choose the directory that directly contains `SKILL.md`. Wait for the host's review, enable `askslice` and select it in a new task. Check before replacing a skill with the same name.
+
+Ask **“Run the AskSlice self-check.”** The skill uses a synthetic file named `sample.txt`. A working file check reports `stale` after the text changes from A to B. The skill can still prepare a text handoff without script access. File checks need registered AskSlice tools or permission to run the included scripts with Node.js 20+. Uploading a skill does not grant local file access or register an MCP server.
+
+Local tests cover the ZIP layout and its ten tools. A signed-in Doubao Work import and execution remain unverified. If a step fails, include the client, version, selected asset, failing step and sanitized error text in [the issue](https://github.com/xl374/askslice/issues/1).
 
 ## Install from the same folder
 
