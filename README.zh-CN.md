@@ -26,7 +26,7 @@
 
 如果能看到「上传技能」，下载 [AskSlice-Skill.zip](https://github.com/xl374/askslice/releases/latest/download/AskSlice-Skill.zip)，保留 ZIP 原样上传。等安全检测结束后启用 `askslice`，在「工作」里选中它，发送 **“用 AskSlice 自检”**。
 
-能读取技能说明就能整理进度。文件变化检测还需要客户端提供工具或允许运行脚本。自检用的是虚构文件，未运行检查时会明确说明。[查看导入步骤、验证范围与排错方法](docs/INSTALL.md#doubao-work)
+能读取技能说明就能整理进度。2026-12-20 实测：文件变化检测在豆包「工作」里可用，自检用虚构的 sample.txt，识别为 stale 才算通过。[查看导入步骤、验证范围与排错方法](docs/INSTALL.md#doubao-work)
 
 ## 我是写代码的
 

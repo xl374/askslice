@@ -10,6 +10,7 @@ All notable changes to AskSlice are documented here, following
 - A single-skill ZIP for hosts with an Agent Skills upload option, including Doubao Work where available. It uses the same guide, license and tools as the coding plugin.
 - An optional self-check using only a synthetic file, with an explicit outcome when tools are unavailable.
 - Release tests for the standalone ZIP, its self-check and all ten tools, plus a check that the Git tag matches the package version.
+- Verified in a signed-in Doubao Work session on 2026-12-20: upload, review, enablement and the scripted self-check all succeeded, reporting stale for the synthetic file.
 
 ### Fixed
 

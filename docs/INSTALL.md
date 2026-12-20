@@ -35,7 +35,7 @@ Both archives contain the same skill. A skill importer needs the single root `SK
 | 自检报告 `stale` 和 `sample.txt` | 这表示示例的 A → B 变化被识别。实际项目的测试仍要单独执行。若需核实，可查看客户端提供的工具调用记录。 |
 | 回答没有使用技能 | 确认技能已启用并在当前任务选中。请记录客户端版本、卡住的步骤、报错原文或脱敏截图。 |
 
-**验证范围**　已核对豆包公开界面的技能上传提示，已在本地解压并运行技能包。尚未在登录后的豆包「工作」中完成导入、审核和调用验证。实际问题可在 [#1](https://github.com/xl374/askslice/issues/1) 补充。请删去密钥、私人对话、文件内容和账号信息。
+**验证范围**　已核对豆包公开界面的技能上传提示，已在本地解压并运行技能包。2026-12-20 在登录后的豆包「工作」中完成一次实测：上传 AskSlice-Skill.zip，安全检测通过，启用 askslice 后发送「用 AskSlice 自检」，技能用 Node.js 22 脚本运行器识别出 sample.txt 由 A 变为 B，判定 stale。不同账号或版本的入口可能不同。实际问题可在 [#1](https://github.com/xl374/askslice/issues/1) 补充。请删去密钥、私人对话、文件内容和账号信息。
 
 ### Instructions for other Agent Skills hosts
 

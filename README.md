@@ -26,7 +26,7 @@ If your current assistant already remembers the project, you do not need this. I
 
 If your client offers skill uploads, import [AskSlice-Skill.zip](https://github.com/xl374/askslice/releases/latest/download/AskSlice-Skill.zip) directly. After the client finishes its security review, enable `askslice`, select it in a task and say **“Run the AskSlice self-check.”**
 
-The skill can prepare a handoff from visible text. File comparisons require tool access or permission to run the bundled scripts. The self-check uses synthetic data and should say when it could not run. [Import steps, verification limits and troubleshooting](docs/INSTALL.md#doubao-work)
+The skill can prepare a handoff from visible text. File checks were verified in Doubao Work on 2026-12-20: the self-check uses a synthetic sample.txt and passes only when it reports stale. [Import steps, verification limits and troubleshooting](docs/INSTALL.md#doubao-work)
 
 ## I write code
 
