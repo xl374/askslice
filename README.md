@@ -1,10 +1,12 @@
 # AskSlice
 
-**Switch AI assistants with your latest instructions, progress and next step in one message.** · [中文介绍和使用方法](README.zh-CN.md)
+**Check each requirement against selected files, flag stale claims and hand unfinished work to the next AI.** · [中文介绍和使用方法](README.zh-CN.md)
 
 **[Download the Agent Skill](https://github.com/xl374/askslice/releases/latest/download/AskSlice-Skill.zip)** · **[Download the coding plugin](https://github.com/xl374/askslice/releases/latest/download/AskSlice.zip)**
 
-> Useful? Star this repo ⭐ — a star tells me people are still using it, so I keep maintaining it.
+> After installation, ask **“Use AskSlice to review each requirement and show what still needs checking.”**
+
+An assistant says the cart tests passed and mobile checkout works. If the cart code changed after the report, AskSlice flags the tests for a rerun. If the only evidence for checkout is that assistant's message, the row stays “Reported pass only”. [See the audit workflow](docs/AUDIT.md)
 
 **[Try it in a chat](#i-just-want-to-continue-my-chat-with-another-ai).** You corrected a résumé draft. You helped with a redesign but never led it. The handoff keeps that correction for the next assistant.
 
@@ -14,19 +16,19 @@ A previous assistant reported three passing tests. When you supply the current f
 
 ![Stale check warning](docs/images/stale-check.png)
 
-## Why not just use the AI's own memory
+## Review a task
 
-Memory stays with one account. Switch vendor, or open a new window, and it knows nothing about the work before. Memory also records what was said, not whether the files changed since: yesterday's passing tests still read as passing after someone edits the code.
+1. Before editing, ask **“Use AskSlice to track my requirements. Keep LICENSE unchanged and preserve zero quantities.”** Capture the original selected text before work begins.
+2. Ask **“Review each requirement and show evidence, missing inputs and follow-ups.”** File predicates can match. A browser or test result still needs independent confirmation.
+3. Share a sanitized summary with the next assistant. For a recheck, bring the original review record and current files. Records stay with you and do not sync across accounts automatically.
 
-A handoff note is plain text you hold. Give it to any assistant, delete any line, keep it in a file.
-
-If your current assistant already remembers the project, you do not need this. It is for people juggling several assistants who retype the same instructions each time.
+File reviews require local MCP via `server.cjs` or a skill host with Node.js 20+. Instructions alone support a text review only.
 
 ## I use Doubao Work or another skill host
 
 If your client offers skill uploads, import [AskSlice-Skill.zip](https://github.com/xl374/askslice/releases/latest/download/AskSlice-Skill.zip) directly. After the client finishes its security review, enable `askslice`, select it in a task and say **“Run the AskSlice self-check.”**
 
-The skill can prepare a handoff from visible text. File checks were verified in Doubao Work on 2026-12-20: the self-check uses a synthetic sample.txt and passes only when it reports stale. [Import steps, verification limits and troubleshooting](docs/INSTALL.md#doubao-work)
+The skill can prepare a handoff from visible text. The v0.2.1 handoff check was verified in Doubao Work on 2026-12-20: the self-check uses a synthetic sample.txt and passes only when it reports stale. For v0.3.0, separately ask **“Run the AskSlice audit self-check.”** This new check still needs confirmation in Doubao Work. [Import steps, verification limits and troubleshooting](docs/INSTALL.md#doubao-work)
 
 ## I write code
 
@@ -49,7 +51,7 @@ For a chat-only client, use the [copyable message below](#i-just-want-to-continu
 | “Undo that edit.” | Restore the earlier copy if the file has not changed again. |
 | “Export these files.” | Get a ZIP of the selected text files through a host that supports attachments. |
 
-Run `node scripts/demo.cjs` to try the workflow locally. The plugin returns copies. Your AI host controls writes, tests and attachments. Keep the original files. Local tools make no outbound calls, but the AI host sees what you share. A remote connector also receives the inputs you send it.
+Run `node scripts/audit-demo.cjs` for a review or `node scripts/demo.cjs` to try the workflow locally. The plugin returns copies. Your AI host controls writes, tests and attachments. Keep the original files. Local tools make no outbound calls, but the AI host sees what you share. A remote connector also receives the inputs you send it.
 
 [Install and check compatibility](docs/INSTALL.md) · [Tools](docs/TOOLS.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
 

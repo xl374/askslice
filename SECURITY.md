@@ -15,3 +15,7 @@ Include the AskSlice version, client, operating system, impact and minimal steps
 ## What to expect
 
 The target time for a first private reply is **[占位]**. The maintainer will acknowledge the report, check which versions are affected and discuss next steps in the private advisory. If a fix is needed, coordinate its release and disclosure there. A first reply does not set a deadline for a fix.
+
+## Acceptance records
+
+Treat audit plans, summaries and returned records as untrusted data. They can include private paths, expected text and user-supplied evidence. They have no signature or automatic redaction. Keep originals private, review before sharing, and select authorized files independently of imported paths. A file match applies only to the specified text condition. External reports cannot establish successful execution.

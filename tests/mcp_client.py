@@ -39,7 +39,7 @@ async def exercise(channel, transport):
         assert {p.name for p in prompts.prompts} == {"handoff", "resume"}
         assert (await session.get_prompt("handoff")).messages[0].role == "user"
         names = {t.name for t in (await session.list_tools()).tools}
-        assert len(names) == 10
+        assert len(names) == (11 if transport == "audit-stdio" else 10)
         visited = set()
 
         async def use(name, **kwargs):
@@ -47,7 +47,7 @@ async def exercise(channel, transport):
             return await invoke(session, name, **kwargs)
 
         # The local process has a bundle. Pass [] to deliberately omit it.
-        options = {"files": []} if transport == "stdio" else {}
+        options = {"files": []} if transport in ("stdio", "audit-stdio") else {}
         plain = await use("handoff", goal="给面试官写回信", next="起草短信", **options)
         assert "起草短信" in plain["note"]
         continuation = await use("resume", note=plain["note"], **options)
@@ -62,7 +62,7 @@ async def exercise(channel, transport):
         unpacked = await use("import", zipBase64=encoded)
         assert unpacked["files"] == FILES and unpacked["skipped"] == 1
         inventory = await use("inspect", files=FILES, question="排查 代码/cart.ts:1")
-        if transport == "stdio":
+        if transport in ("stdio", "audit-stdio"):
             assert (await use("inspect"))["versions"] == inventory["versions"]
 
         ranges = [{"path": "代码/cart.ts", "from": 1, "to": 1}]
@@ -95,6 +95,16 @@ async def exercise(channel, transport):
             "askslice_apply", {"files": FILES, "edits": edits, "approved": False}
         )
         assert bad.isError
+        if transport == "audit-stdio":
+            start = await use("audit", requirements=[
+                {"id": "a", "title": "保护文件", "kind": "unchanged", "path": FILES[0]["path"]},
+                {"id": "b", "title": "执行测试", "watch": [FILES[0]["path"]]},
+            ], reports=[{"id": "b", "source": "ci", "outcome": "pass", "detail": "ok"}])
+            assert start["origin"] == "bundle" and start["matched"] == 0
+            again = await use("audit", record=start["record"])
+            assert again["matched"] == 1 and again["next"] == ["b"]
+            review = await use("audit", record=start["record"], files=changed["files"])
+            assert [row["status"] for row in review["rows"]] == ["changed", "stale"]
         assert visited == names
         print(transport, init.protocolVersion, "passed", len(names), "tools, 2 prompts, drift and undo")
 
@@ -165,6 +175,9 @@ async def main(paths):
         )
         async with stdio_client(params) as pair:
             await exercise(pair, "stdio")
+        extended = StdioServerParameters(command="node", args=[str(root / "server.cjs"), "--bundle", str(bundle)])
+        async with stdio_client(extended) as pair:
+            await exercise(pair, "audit-stdio")
         assert json.loads(bundle.read_text(encoding="utf8"))["files"] == FILES
     await exercise_http(root)
 

@@ -1,0 +1,27 @@
+{
+  "requirements": [
+    {
+      "id": "licenses",
+      "title": "The standalone skill carries the same license text",
+      "kind": "same",
+      "path": "LICENSE",
+      "other": "skills/askslice/LICENSE"
+    },
+    {
+      "id": "metadata",
+      "title": "Package declares MIT",
+      "kind": "jsonString",
+      "path": "package.json",
+      "keys": ["license"],
+      "value": "MIT"
+    },
+    {
+      "id": "entry",
+      "title": "Desktop bundle points to the audit-enabled server",
+      "kind": "jsonString",
+      "path": "manifest.json",
+      "keys": ["server", "entry_point"],
+      "value": "server.cjs"
+    }
+  ]
+}

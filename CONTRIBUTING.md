@@ -11,6 +11,7 @@ npm run sync
 npx --yes prettier@3 --check "**/*.json"
 npm test
 node scripts/demo.cjs
+node scripts/audit-demo.cjs
 ```
 
 Change the version in `package.json` only. Sync updates the five manifests, the version in `skills/askslice/SKILL.md`, the root skill with rebased links and both tool schemas. Edit the guide in `skills/askslice/SKILL.md`. Keep `skills/askslice/LICENSE` identical to `LICENSE` so clients that install the skill alone also receive the MIT license.
@@ -25,7 +26,7 @@ Run `python3 scripts/figures.py` with Node.js, Python 3, Pillow, Noto Sans CJK S
 
 ## Integration checks
 
-Keep one implementation for all clients in `skills/askslice/scripts/`. Test both success and missing or stale input. Keep project data in memory, never run uploaded code and distinguish earlier reports from fresh tests.
+The ten core tools live in `skills/askslice/scripts/`. The audit lives in `skills/askslice/audit/` and is shared by the standalone runner and `server.cjs`. Keep the [release checklist](docs/release-audit.json) aligned with the actual release files. Test both success and missing or stale input. Keep project data in memory, never run uploaded code and distinguish earlier reports from fresh tests.
 
 Run the integration checks in an isolated Python 3.11+ environment.
 

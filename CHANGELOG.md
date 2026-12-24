@@ -3,6 +3,18 @@
 All notable changes to AskSlice are documented here, following
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.3.0] - 2026-12-24
+
+### Added
+
+- Requirement-by-requirement acceptance reports in English and Chinese, with portable checklists, correction reminders and history for external reports.
+- File comparisons, protected text baselines and watched paths for detecting outdated claims. External reports always remain unverified.
+- A standalone audit runner, a strict local CI check, an audit demo and an independent skill self-check.
+
+### Changed
+
+- Local plugin manifests and the npm MCP command now use `server.cjs`, adding `askslice_audit`. The classic `mcp.cjs` and HTTP endpoints keep the ten original tools.
+
 ## [0.2.1] - 2026-12-20
 
 ### Added
@@ -29,5 +41,6 @@ All notable changes to AskSlice are documented here, following
 
 - The release process now synchronizes versions from `package.json` and builds `AskSlice.zip` from tracked files for a version tag.
 
+[0.3.0]: https://github.com/xl374/askslice/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/xl374/askslice/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/xl374/askslice/releases/tag/v0.2.0

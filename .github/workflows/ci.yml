@@ -20,6 +20,8 @@ jobs:
       - run: npm run sync && git diff --exit-code
       - run: npx --yes prettier@3 --check "**/*.json"
       - run: npm test
+      - name: Check release files with AskSlice
+        run: node skills/askslice/audit/run.cjs --strict --files LICENSE skills/askslice/LICENSE package.json manifest.json < docs/release-audit.json
       - run: node scripts/demo.cjs
       - run: python -m pip install mcp==1.29.0
       - run: python tests/mcp_client.py

@@ -1,18 +1,18 @@
 {
   "name": "askslice",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "displayName": {
     "en": "AskSlice",
     "zh": "AskSlice · 换个 AI 接着做"
   },
   "description": {
-    "en": "Switch AI assistants without starting over. Carry the latest requirements, preserve work and check code before applying edits.",
-    "zh": "换个 AI 接着做。保留最新要求、进度和下一步，代码变了也能发现。"
+    "en": "Review requirements against files, flag stale claims and hand unfinished work to another AI.",
+    "zh": "逐条验收任务，发现过期记录，把未完成的工作交给下一个 AI。"
   },
   "mcpServers": {
     "askslice": {
       "command": "node",
-      "args": ["${extensionPath}${/}mcp.cjs"],
+      "args": ["${extensionPath}${/}server.cjs"],
       "cwd": "${extensionPath}"
     }
   }

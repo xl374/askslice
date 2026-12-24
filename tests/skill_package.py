@@ -89,6 +89,45 @@ class SkillPackage(unittest.TestCase):
         self.assertEqual(changed["verification"], "stale")
         self.assertEqual(changed["changed"], ["sample.txt"])
 
+    def test_audit_survives_standalone_skill_handoff(self):
+        def audit(**args):
+            return json.loads(subprocess.check_output(
+                ["node", str(self.folder / "audit/run.cjs")],
+                cwd=self.folder.parent, input=json.dumps(args).encode(),
+                env={**os.environ, "NODE_PATH": ""},
+            ))
+
+        section = self.guide.split("## Check delivery / 逐条验收", 1)[1].split("\n## ", 1)[0]
+        payload = json.loads(re.search(r"```json\n(.*?)\n```", section, re.S)[1])
+        before = audit(**payload)
+        self.assertEqual([r["status"] for r in before["rows"]], ["baseline", "reported"])
+        self.assertEqual(before["matched"], 0)
+        after = audit(language="zh", record=before["record"], files=[{"path": "sample.txt", "text": "B"}])
+        self.assertEqual([r["status"] for r in after["rows"]], ["changed", "stale"])
+        self.assertIn("记录过期", after["summary"])
+
+    def test_strict_cli_exit_codes_and_real_file_drift(self):
+        def invoke(data, expected, *args):
+            proc = subprocess.run(
+                ["node", str(self.folder / "audit/run.cjs"), "--strict", *args],
+                cwd=self.folder.parent, input=json.dumps(data).encode(),
+                capture_output=True, timeout=15,
+            )
+            self.assertEqual(proc.returncode, expected, proc.stderr)
+            if expected != 2:
+                return json.loads(proc.stdout)
+
+        sample = self.folder.parent / "example.txt"
+        sample.write_text("before", encoding="utf8")
+        spec = {"requirements": [{"id": "A", "title": "Keep original", "kind": "unchanged", "path": sample.name}]}
+        result = invoke(spec, 1, "--files", sample.name)
+        invoke(result, 0, "--resume", "--files", sample.name)
+        sample.write_text("after", encoding="utf8")
+        changed = invoke(result, 1, "--resume", "--files", sample.name)
+        self.assertEqual(changed["rows"][0]["status"], "changed")
+        invoke(spec, 2)
+        invoke({**spec, "files": []}, 2, "--files", sample.name)
+
     def test_review_apply_zip_round_trip_and_undo(self):
         example = json.loads((self.folder / "references/example.json").read_bytes())
         files = example["arguments"]["files"]

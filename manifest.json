@@ -2,17 +2,17 @@
   "manifest_version": "0.3",
   "name": "askslice",
   "display_name": "AskSlice",
-  "version": "0.2.1",
-  "description": "Switch AI assistants without starting over. Carry the latest requirements, preserve work and check code before applying edits.",
+  "version": "0.3.0",
+  "description": "Review requirements against files, flag stale claims and hand unfinished work to another AI.",
   "author": {
     "name": "AskSlice contributors"
   },
   "server": {
     "type": "node",
-    "entry_point": "mcp.cjs",
+    "entry_point": "server.cjs",
     "mcp_config": {
       "command": "node",
-      "args": ["${__dirname}/mcp.cjs"]
+      "args": ["${__dirname}/server.cjs"]
     }
   },
   "tools_generated": true,

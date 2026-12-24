@@ -1,17 +1,17 @@
 {
   "name": "askslice",
-  "version": "0.2.1",
-  "description": "Switch AI assistants without starting over. Carry the latest requirements, preserve work and check code before applying edits.",
+  "version": "0.3.0",
+  "description": "Review requirements against files, flag stale claims and hand unfinished work to another AI.",
   "skills": "./skills/",
   "license": "MIT",
   "interface": {
     "displayName": "AskSlice",
-    "shortDescription": "Pick up where another AI left off.",
+    "shortDescription": "Check requirements and resume across AI tools.",
     "category": "Coding",
     "defaultPrompt": [
       "Use AskSlice to give me one message I can paste into my next chat.",
       "用 AskSlice 接力，我要换一个 AI 继续做。",
-      "Check what changed since this handoff before editing."
+      "Use AskSlice to audit each requirement before delivery."
     ]
   },
   "author": {

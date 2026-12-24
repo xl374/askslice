@@ -27,5 +27,5 @@ const field = /^  version: "[^"]*"$/m
 if (!field.test(guide)) throw Error('Missing version in ' + source)
 const skill = guide.replace(field, () => '  version: ' + JSON.stringify(version))
 write(source, skill)
-write('SKILL.md', skill.replace(/\]\((scripts|references)\//g, '](skills/askslice/$1/'))
+write('SKILL.md', skill.replace(/\]\((scripts|references|audit)\//g, '](skills/askslice/$1/'))
 schemas()

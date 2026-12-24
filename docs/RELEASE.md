@@ -1,22 +1,27 @@
-## 豆包「工作」和其他支持技能导入的助手
+## 交付前，先问一句“还有哪条没验收？”
 
-这次更新把 AskSlice 现有的技能单独打包。**根据你看到的入口，选一个附件即可。**
+在已启用 AskSlice 的助手里发送 **“用 AskSlice 逐条验收，列出证据和待跟进事项。”**
 
-| 你的使用方式 | 下载 |
+- 按要求编号，区分文件条件符合、未检查、报告失败和仅报告通过。
+- 动手前记录要保护的文件。再次验收时发现内容变化，或标出缺失的材料。
+- 把报告关联到具体文件。文件修改后提醒复查，保留失败记录和纠错提醒。同一份代码收到相反的通过和失败报告时，列出冲突。
+- 带着验收记录换助手。记录由你保管，默认不写入磁盘。
+
+| 使用入口 | 安装包 |
 | --- | --- |
-| 豆包「工作」或其他客户端中的「上传技能」 | [AskSlice-Skill.zip](https://github.com/xl374/askslice/releases/download/v0.2.1/AskSlice-Skill.zip) |
-| Codex CLI、Claude Code、Gemini CLI、千问 Qwen Code 或本地 MCP | [AskSlice.zip](https://github.com/xl374/askslice/releases/download/v0.2.1/AskSlice.zip) |
+| 豆包「工作」等支持上传技能的客户端 | [AskSlice-Skill.zip](https://github.com/xl374/askslice/releases/download/v0.3.0/AskSlice-Skill.zip) |
+| 编程助手、本地 MCP | [AskSlice.zip](https://github.com/xl374/askslice/releases/download/v0.3.0/AskSlice.zip) |
 
-技能包第一层只有一份 `SKILL.md`。在「上传技能」中原样选择 ZIP，等平台安全检测完成，启用并选中 `askslice`，发送 **用 AskSlice 自检**。GitHub 自动生成的 Source code 压缩包供开发使用。
+**升级提示**　更新技能或插件后新开对话。手动配置的本地 MCP 请把入口从 `mcp.cjs` 改为 `server.cjs`。旧入口和 HTTP 保留原有 10 个工具。新版文件验收需要本地 MCP 或支持 Node.js 20+ 的技能运行环境。
 
-自检用一份虚构的 `sample.txt` 检查文件变化。只加载技能说明时仍可整理文字接力。文件检测需要客户端提供工具或允许执行包内脚本。
+**测试范围**　发送“用 AskSlice 验收自检”，预期看到“保护文件已变”和“记录过期”。v0.2.1 的豆包接力自检有通过记录，v0.3.0 的验收自检仍待豆包端确认。插件不会仅凭 AI 的描述判定测试、登录或发布成功。
 
-已在本地验证解压后的技能包及全部 10 个工具。**2026-12-20 在豆包「工作」实测：上传技能、安全检测、启用与自检全部通过，sample.txt 的 A→B 变化被判为 stale，脚本运行器为 Node.js 22。** 不同账号或版本的入口可能不同。 如果仍无法使用，请在 [#1](https://github.com/xl374/askslice/issues/1) 补充卡住的步骤和脱敏报错。[查看安装与排错指南](https://github.com/xl374/askslice/blob/v0.2.1/docs/INSTALL.md#doubao-work)
+## Review the work before calling it done
 
-## English
+Ask **“Use AskSlice to review every requirement, show the evidence and list outstanding work.”**
 
-Choose **AskSlice-Skill.zip** for an Agent Skills importer or **AskSlice.zip** for coding clients and local MCP. Both use the same skill. Existing coding client installation commands are unchanged.
+Use the skill ZIP for Agent Skills hosts or the coding ZIP for local MCP. The new `askslice_audit` tool checks selected text, flags drift against an earlier baseline and preserves attributed reports and lessons across handoffs. Reports remain unverified. A strict local mode can fail CI for unmet file conditions.
 
-After importing and enabling the skill, ask **“Run the AskSlice self-check.”** It checks a synthetic file without reading your project. Text handoffs work from the instructions alone. File checks need available tools or permission to run the bundled scripts.
+For manually configured local MCP, switch to `server.cjs`. Classic MCP and HTTP retain ten tools. The standalone audit needs a Node.js 20+ runner. Try **“Run the AskSlice audit self-check.”** The new audit has not been confirmed inside Doubao Work.
 
-Local tests cover the extracted package and all ten tools. An end-to-end test in a signed-in Doubao Work session is still pending.
+[安装 / Install](https://github.com/xl374/askslice/blob/v0.3.0/docs/INSTALL.md) · [验收示例 / Examples](https://github.com/xl374/askslice/blob/v0.3.0/docs/AUDIT.md)

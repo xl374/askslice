@@ -1,7 +1,7 @@
 {
   "name": "askslice",
-  "version": "0.2.1",
-  "description": "Switch AI assistants without starting over. Carry the latest requirements, preserve work and check code before applying edits.",
+  "version": "0.3.0",
+  "description": "Review requirements against files, flag stale claims and hand unfinished work to another AI.",
   "license": "MIT",
   "author": "xl374",
   "repository": {
@@ -26,10 +26,12 @@
   },
   "scripts": {
     "test": "node --test",
-    "mcp": "node mcp.cjs",
+    "mcp": "node server.cjs",
     "http": "node http.cjs",
     "schemas": "node scripts/schema.cjs",
     "setup": "node setup.cjs",
+    "audit": "node skills/askslice/audit/run.cjs",
+    "demo:audit": "node scripts/audit-demo.cjs",
     "demo": "node scripts/demo.cjs",
     "pack": "python3 scripts/package.py",
     "sync": "node scripts/sync.cjs"

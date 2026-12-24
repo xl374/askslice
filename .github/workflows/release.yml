@@ -22,6 +22,8 @@ jobs:
         run: node -e "require('node:assert/strict').equal(process.env.GITHUB_REF_NAME, 'v' + require('./package.json').version)"
       - run: npm run sync && git diff --exit-code
       - run: npm test
+      - name: Check release files with AskSlice
+        run: node skills/askslice/audit/run.cjs --strict --files LICENSE skills/askslice/LICENSE package.json manifest.json < docs/release-audit.json
       - run: python3 scripts/package.py
       - run: python3 tests/skill_package.py
       - uses: softprops/action-gh-release@v2
