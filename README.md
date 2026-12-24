@@ -1,59 +1,78 @@
 # AskSlice
 
-**Check each requirement against selected files, flag stale claims and hand unfinished work to the next AI.** · [中文介绍和使用方法](README.zh-CN.md)
+**Which tests need a rerun? What did your AI skip?** AskSlice is a plugin for AI coding assistants. It checks selected files against your requirements, flags outdated test reports and lists what the next assistant needs to finish.
 
-**[Download the Agent Skill](https://github.com/xl374/askslice/releases/latest/download/AskSlice-Skill.zip)** · **[Download the coding plugin](https://github.com/xl374/askslice/releases/latest/download/AskSlice.zip)**
+[简体中文](README.zh-CN.md) · [Download the coding plugin](https://github.com/xl374/askslice/releases/latest/download/AskSlice.zip) · [Download the Agent Skill](https://github.com/xl374/askslice/releases/latest/download/AskSlice-Skill.zip) · [Setup guide](docs/INSTALL.md)
 
-> After installation, ask **“Use AskSlice to review each requirement and show what still needs checking.”**
+![Three cart tests pass. One edit makes the report stale. A rerun catches a bug that turns zero into one. Mobile checkout remains untested after the fix.](docs/images/audit.gif)
 
-An assistant says the cart tests passed and mobile checkout works. If the cart code changed after the report, AskSlice flags the tests for a rerun. If the only evidence for checkout is that assistant's message, the row stays “Reported pass only”. [See the audit workflow](docs/AUDIT.md)
+One edit changed a cart quantity of **0** to **1**. When we supplied the edited file, AskSlice flagged the previous result as stale. Rerunning the tests caught the bug. Even after the fix, **mobile checkout was still untested**.
 
-**[Try it in a chat](#i-just-want-to-continue-my-chat-with-another-ai).** You corrected a résumé draft. You helped with a redesign but never led it. The handoff keeps that correction for the next assistant.
+<details>
+<summary>Where the results come from</summary>
 
-![Handoff note example](docs/images/handoff-note.png)
+The [demo script](scripts/audit_gif.py) runs three Node.js tests on a temporary cart example, edits the code and passes the results to the local AskSlice runner. The animation shows the actual values and review statuses. AskSlice labels a passing result “Reported pass only” because the test runner supplied that result. AskSlice itself checks the selected text.
 
-A previous assistant reported three passing tests. When you supply the current files and `lib/cart.ts` has changed, AskSlice flags that report as `stale` so you know to rerun the tests.
+[How file checks and reports work](docs/AUDIT.md) · [Reproduce the animation](CONTRIBUTING.md#readme-figures)
 
-![Stale check warning](docs/images/stale-check.png)
+</details>
 
-## Review a task
+## Try a review
 
-1. Before editing, ask **“Use AskSlice to track my requirements. Keep LICENSE unchanged and preserve zero quantities.”** Capture the original selected text before work begins.
-2. Ask **“Review each requirement and show evidence, missing inputs and follow-ups.”** File predicates can match. A browser or test result still needs independent confirmation.
-3. Share a sanitized summary with the next assistant. For a recheck, bring the original review record and current files. Records stay with you and do not sync across accounts automatically.
+With AskSlice enabled, send this before editing begins.
 
-File reviews require local MCP via `server.cjs` or a skill host with Node.js 20+. Instructions alone support a text review only.
+> Use AskSlice to track my requirements. Keep LICENSE unchanged, preserve a quantity of zero and test checkout on a phone. Record the original files before editing.
 
-## I use Doubao Work or another skill host
+When the assistant says it’s done, follow up.
 
-If your client offers skill uploads, import [AskSlice-Skill.zip](https://github.com/xl374/askslice/releases/latest/download/AskSlice-Skill.zip) directly. After the client finishes its security review, enable `askslice`, select it in a task and say **“Run the AskSlice self-check.”**
+> Go through each requirement. Show what you checked, what changed since the last test and what still needs a person or a device.
 
-The skill can prepare a handoff from visible text. The v0.2.1 handoff check was verified in Doubao Work on 2026-12-20: the self-check uses a synthetic sample.txt and passes only when it reports stale. For v0.3.0, separately ask **“Run the AskSlice audit self-check.”** This new check still needs confirmation in Doubao Work. [Import steps, verification limits and troubleshooting](docs/INSTALL.md#doubao-work)
+You can also run a sample review from an extracted plugin or a checkout with Node.js 20+. It uses sample data and needs no AI account.
+
+```sh
+node scripts/audit-demo.cjs
+```
 
 ## I write code
 
-**Install the plugin to check file changes, review edits or undo a fix.** Download [AskSlice.zip](https://github.com/xl374/askslice/releases/latest/download/AskSlice.zip) and extract it into its own folder, or use a Git checkout. Keep that folder in place. With Node.js 20 or later, run this inside it.
+Download [AskSlice.zip](https://github.com/xl374/askslice/releases/latest/download/AskSlice.zip), extract it into its own folder and keep it there. With Node.js 20+ installed, run this inside the folder:
 
 ```sh
 node setup.cjs
 ```
 
-Choose your clients, confirm their prompts and start a fresh chat. The same package works with Codex CLI, Claude Code, Gemini CLI and Qwen Code. It needs no npm runtime packages or extra model key.
+Choose **Codex CLI, Claude Code, Gemini CLI or Qwen Code**, confirm the client prompts and start a new chat. No extra model key or runtime npm packages are required.
 
-For a chat-only client, use the [copyable message below](#i-just-want-to-continue-my-chat-with-another-ai).
+For [manual local MCP setup](docs/INSTALL.md#standard-mcp-configuration), use `server.cjs` for all 11 tools, including `askslice_audit`. The older `mcp.cjs` entry and remote HTTP offer the original ten tools.
 
-| Ask your assistant | What happens |
+<details>
+<summary>More things to ask while coding</summary>
+
+| Ask your assistant | What you get |
 | --- | --- |
-| “Hand off this fix.” | Save a note and a checkpoint for the selected files. |
-| “Continue from this checkpoint.” | Compare the current files and flag changed, missing or added paths. |
-| “Find the failing line.” | See code near a stack frame, a range of lines or a literal match. |
-| “Preview this fix, then apply the first edit.” | Review the change and get an updated copy with undo information. |
-| “Undo that edit.” | Restore the earlier copy if the file has not changed again. |
-| “Export these files.” | Get a ZIP of the selected text files through a host that supports attachments. |
+| “Find the failing line.” | A small excerpt around a stack frame or literal match. |
+| “Preview this fix, then apply the first edit.” | A revised copy and an undo record. |
+| “Undo that edit.” | The previous copy if the file has not changed again. |
+| “Export these files.” | A ZIP of selected text files if the client supports attachments. |
+| “Hand off this fix.” | A short message for the next assistant and an optional file checkpoint. |
 
-Run `node scripts/audit-demo.cjs` for a review or `node scripts/demo.cjs` to try the workflow locally. The plugin returns copies. Your AI host controls writes, tests and attachments. Keep the original files. Local tools make no outbound calls, but the AI host sees what you share. A remote connector also receives the inputs you send it.
+When resuming, provide the current files with the checkpoint. AskSlice flags changed files so the next assistant knows which results to recheck. This example shows the warning in Chinese.
 
-[Install and check compatibility](docs/INSTALL.md) · [Tools](docs/TOOLS.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
+![A previously reported test pass is stale after lib/cart.ts changes](docs/images/stale-check.png)
+
+</details>
+
+## I use Doubao Work or another skill host
+
+If your client has an **Upload skill** option, upload [AskSlice-Skill.zip](https://github.com/xl374/askslice/releases/latest/download/AskSlice-Skill.zip) without unpacking it. After the security review, enable `askslice` and select it in a new task.
+
+Ask **“Run the AskSlice audit self-check.”** On synthetic data, expect a changed protected file and a stale report. The earlier handoff check passed in Doubao Work with v0.2.1. The v0.3.0 audit still needs confirmation there. [Import and troubleshooting](docs/INSTALL.md#doubao-work)
+
+File checks require a host that can run the Node.js 20+ scripts or connect to the local MCP server. A host that only reads skill instructions can review visible text.
+
+## What stays private?
+
+Local tools make no outbound requests and return copies. Your assistant sees the inputs you share and controls actual writes, tests and attachments. Remote connectors receive submitted data. Keep original files and review records private. To resume a review elsewhere, bring the record and current files yourself.
 
 ## I just want to continue my chat with another AI
 
@@ -63,7 +82,7 @@ On a phone or in a chat without plugin support, paste this into the conversation
 I’m switching AI assistants. Write one message I can paste into the next chat. Keep my goal, latest requirements, completed work, discarded ideas and anything unverified. Include only essential excerpts or file names. Remove private details. Start by asking the next assistant to do one concrete next step. End by asking it to update this note when I say “handoff”. Return only that message.
 ```
 
-Review the reply, remove private details and paste it into the next chat. Bring any necessary attachments separately. For the résumé example above, the English handoff reads as follows.
+Remove private details from the reply, then paste it into the next chat. Bring any necessary attachments separately. For example, you helped with a redesign and want your résumé to reflect your actual role.
 
 ```text
 Continue with the next step below. Follow my latest instructions. If blocked, ask for just the one thing you need most.
@@ -79,3 +98,14 @@ When I say “handoff”, update this note for the next AI and leave out private
 The next assistant can go straight to a sentence like this.
 
 > Interviewed students, organized feedback and tracked progress on a product redesign.
+
+<details>
+<summary>See the same handoff in Chinese</summary>
+
+![Handoff note example](docs/images/handoff-note.png)
+
+</details>
+
+---
+
+[Audit guide](docs/AUDIT.md) · [Tools](docs/TOOLS.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)

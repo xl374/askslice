@@ -22,6 +22,8 @@ Keep the English and Chinese guides in sync. Tests compare the first two `text` 
 
 ## README figures
 
+Run `python3 scripts/audit_gif.py` with Node.js 20+, Python 3.11+, Pillow, Noto Sans CJK SC and DejaVu Sans / Sans Mono. On Debian the font packages are `fonts-noto-cjk` and `fonts-dejavu-core`. The script runs a small cart test suite in a temporary directory, calls the real audit runner and prints a transcript. It verifies the expected regression and repair before writing `docs/images/audit.gif` and `docs/images/audit-zh.gif`. The animation typesets these results. The plugin itself never runs the tests. Check both languages and stage the GIFs together.
+
 Run `python3 scripts/figures.py` with Node.js, Python 3, Pillow, Noto Sans CJK SC and DejaVu Sans Mono available locally. The script calls the bundled tools with example data and writes both PNGs to `docs/images/`. It is only needed when updating the figures. Check the results and stage both images with the script.
 
 ## Integration checks
