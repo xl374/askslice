@@ -17,6 +17,14 @@ The [demo script](scripts/audit_gif.py) runs three Node.js tests on a temporary 
 
 </details>
 
+## Did the fix pass the original tests?
+
+Changing the expected quantity from zero to one can make a broken cart pass. Ask your assistant:
+
+> Use AskSlice to check this fix. Only cart.cjs may change. Flag other edits and rerun the original tests before and after the fix.
+
+Local MCP compares selected text without executing it. A separate opt-in runner can replay trusted, self-contained Node.js tests, report missing or skipped cases and identify assertions that failed before the edit and passed afterward. [Example and limits](docs/REPLAY.md)
+
 ## Try a review
 
 With AskSlice enabled, send this before editing begins.
@@ -80,7 +88,7 @@ File checks require a host that can run the Node.js 20+ scripts or connect to th
 
 ## What stays private?
 
-Local tools make no outbound requests and return copies. Your assistant sees the inputs you share and controls actual writes, tests and attachments. Remote connectors receive submitted data. Keep original files and review records private. To resume a review elsewhere, bring the record and current files yourself.
+MCP tools make no outbound requests and return copies. Your assistant sees the inputs you share. The optional local replay script executes project code in temporary copies with your permissions. Run trusted code only. Remote connectors receive submitted data. Keep original files and review records private. To resume a review elsewhere, bring the record and current files yourself.
 
 ## I just want to continue my chat with another AI
 

@@ -4,7 +4,11 @@
 
 AskSlice lets an AI assistant work with selected text. Local access is read-only by default. The runner can read explicitly selected files, and a local MCP server can read a ZIP or JSON bundle supplied at startup. The HTTP adapter accepts submitted data and does not open project paths on the server.
 
-The tools keep no project state on disk. Applying or undoing an edit returns a copy in memory. A host, installer or shell command can still write files independently. The AI host sees the material sent to it. Review handoff messages before sharing, and keep checkpoints, archives and undo records private.
+The MCP and HTTP tools keep no project state on disk. Applying or undoing an edit returns a copy in memory. A host, installer or shell command can still write files independently. The AI host sees the material sent to it. Review handoff messages before sharing, and keep checkpoints, archives and undo records private.
+
+## Optional test execution
+
+The [replay CLI](docs/REPLAY.md) is a separate local command. It reads both selected directories, creates temporary copies and runs Node tests with the caller’s permissions. Cleanup is attempted after each run. This offers no security isolation. Only authorize reviewed, trusted inputs in a suitable environment. Test code can read or change files outside the copies, spawn processes or use the network. Treat result names and paths as private. No MCP, HTTP or audit JSON input can enable execution.
 
 ## Report a vulnerability privately
 

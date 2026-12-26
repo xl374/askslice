@@ -1,5 +1,7 @@
 # Tools and data boundaries
 
+For comparing selected edits, use [view compare](REPLAY.md) on the audit tool. Test execution is available only via the separate, opt-in local replay script.
+
 The default local server provides **11 tools** and two optional MCP prompts. See [acceptance reviews](AUDIT.md) for the new `askslice_audit` tool and standalone audit runner. The following ten core tools also work with the classic and remote transports. The local runner, MCP, and HTTP adapters use [the same implementation](../skills/askslice/scripts/tools.cjs) and [schemas](../skills/askslice/references/tools.json).
 
 For changes during a review, use the same `askslice_audit` tool with `changes` and `progress`. A separate read-only `view: "brief"` call produces a note for `askslice_resume`. See [continuity and compatibility](AUDIT.md#change-a-requirement-and-resume-a-review).

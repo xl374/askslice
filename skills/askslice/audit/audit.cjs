@@ -393,6 +393,13 @@ function bookmark(value, rules, files, previous = false) {
 
 // A record carries rules and attributed reports, never trusted verdicts or source bodies.
 function audit(input, local) {
+  if (input?.view === 'compare') {
+    object(input, ['view', 'before', 'files', 'allow', 'language'])
+    expect(!local || !own(input, 'files'), 'Choose only one input source')
+    return require('./compare.cjs').compare(
+      input.before, local ? local.files : input.files, input.allow, input.language
+    )
+  }
   object(input, [
     'requirements',
     'record',

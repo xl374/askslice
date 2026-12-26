@@ -4,6 +4,8 @@ const { audit } = require('./audit.cjs')
 const { selected } = require('../scripts/ask.cjs')
 const { readFileSync } = require('node:fs')
 function run(args, input) {
+  if (input?.view === 'compare' && args.some((s) => ['--strict', '--resume', '--brief'].includes(s)))
+    throw Error('Use compare without strict, resume or brief')
   const strict = args[0] === '--strict'
   if (strict) args = args.slice(1)
   const brief = args[0] === '--brief'

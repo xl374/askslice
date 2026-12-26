@@ -3,10 +3,12 @@
 All notable changes to AskSlice are documented here, following
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [0.4.0] - Unreleased
+## [0.4.0] - 2026-12-26
 
 ### Added
 
+- Read-only comparison of two text snapshots against explicitly allowed paths through the audit tool.
+- Opt-in local replay of trusted Node.js tests on original and edited code. Reports include assertion transitions, skipped or missing cases, changed test files and unexpected edits.
 - Explicit replacement and cancellation with reasons and retained history. Current reviews evaluate only active requirements.
 - A pause point with a suggested next step and reminders from past failures linked by file path.
 - A read-only brief that can be pasted into another assistant, plus an offline continuity demo and standalone skill check.

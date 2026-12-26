@@ -64,6 +64,25 @@ class SkillPackage(unittest.TestCase):
         for target in re.findall(r"\]\(([^)\s]+)\)", self.guide):
             self.assertTrue((self.folder / target).is_file(), target)
 
+    def test_replay_from_extracted_skill(self):
+        with tempfile.TemporaryDirectory() as root:
+            old, new = Path(root) / "old", Path(root) / "new"
+            for folder, op in [(old, "||"), (new, "??")]:
+                folder.mkdir()
+                (folder / "cart.js").write_text("module.exports = n => n " + op + " 1")
+                (folder / "cart.test.js").write_text(
+                    "require('node:test')('zero', () => require('node:assert/strict').equal(require('./cart')(0), 0))")
+            cmd = ["node", str(self.folder / "audit/replay.cjs"), "--zh", "--run-trusted",
+                   str(old.resolve()), str(new.resolve()), "--allow", "cart.js"]
+            good = json.loads(subprocess.check_output(cmd))
+            self.assertEqual(good["status"], "observed")
+            self.assertEqual(good["evidence"][0]["name"], "zero")
+            (new / "cart.js").write_bytes((old / "cart.js").read_bytes())
+            proc = subprocess.run(cmd, capture_output=True)
+            self.assertEqual(proc.returncode, 1)
+            self.assertIn("no_reproduction", json.loads(proc.stdout)["issues"])
+            self.assertEqual(subprocess.run(cmd[:2], capture_output=True).returncode, 2)
+
     def test_tools_work_outside_the_repository(self):
         tools = self.runner("--list")
         self.assertEqual(len(tools), 10)

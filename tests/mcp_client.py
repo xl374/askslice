@@ -96,6 +96,8 @@ async def exercise(channel, transport):
         )
         assert bad.isError
         if transport == "audit-stdio":
+            scope = await use("audit", view="compare", before=changed["files"], allow=[])
+            assert scope["outside"] == [FILES[0]["path"]] and not scope["tests"]
             start = await use("audit", requirements=[
                 {"id": "a", "title": "保护文件", "kind": "unchanged", "path": FILES[0]["path"]},
                 {"id": "b", "title": "执行测试", "watch": [FILES[0]["path"]]},

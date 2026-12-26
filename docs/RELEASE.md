@@ -1,3 +1,11 @@
+## 修复后，原来的测试还能过吗？
+
+> 用 AskSlice 复查这次修复。只允许改购物车代码。看看有没有改到其他文件，再用原来的测试检查修复前后。
+
+- **改动范围**　对比提供的两份文本，列出允许范围之外的改动和变更过的测试文件。
+- **原测试复跑**　将原测试分别用于新旧代码。测试变动时，再把新测试放回旧代码上检查。报告列出从失败变成通过的断言、消失或改名的用例和跳过的检查。
+- **使用条件**　文件比较可在本地 MCP 中使用。复跑需要单独允许本地脚本执行可信的小型 Node.js 项目，临时目录没有安全隔离能力。报告仅覆盖所选内容。[示例与安全说明](https://github.com/xl374/askslice/blob/v0.4.0/docs/REPLAY.md)
+
 ## 改主意了，下一位 AI 也跟得上
 
 你先说“首页写上版本号”，后来改成“首页不要版本号”。现在，两条互相矛盾的要求不会再同时影响验收。明确替换后，旧要求和变更原因仍能查到。
@@ -15,6 +23,10 @@
 | 编程助手、本地 MCP | [AskSlice.zip](https://github.com/xl374/askslice/releases/download/v0.4.0/AskSlice.zip) |
 
 本地 MCP 请使用 `server.cjs`。技能脚本需要 Node.js 20+。v0.4.0 可以读取 v0.3.0 的验收记录。使用变更或暂停功能后，完整记录需要新版打开。旧版仍可接收短消息。新版尚未在豆包账号中实测。
+
+## Did the original tests pass?
+
+Compare selected text against allowed paths using local MCP. An opt-in local script replays trusted Node.js tests on both snapshots, flags missing or skipped cases and reports assertions that failed before and passed afterward. Changed tests always need review. Temporary copies provide no sandbox. [Examples and limitations](https://github.com/xl374/askslice/blob/v0.4.0/docs/REPLAY.md)
 
 ## Change the plan without losing your place
 
