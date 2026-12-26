@@ -1,27 +1,27 @@
-## 交付前，先问一句“还有哪条没验收？”
+## 改主意了，下一位 AI 也跟得上
 
-在已启用 AskSlice 的助手里发送 **“用 AskSlice 逐条验收，列出证据和待跟进事项。”**
+你先说“首页写上版本号”，后来改成“首页不要版本号”。现在，两条互相矛盾的要求不会再同时影响验收。明确替换后，旧要求和变更原因仍能查到。
 
-- 按要求编号，区分文件条件符合、未检查、报告失败和仅报告通过。
-- 动手前记录要保护的文件。再次验收时发现内容变化，或标出缺失的材料。
-- 把报告关联到具体文件。文件修改后提醒复查，保留失败记录和纠错提醒。同一份代码收到相反的通过和失败报告时，列出冲突。
-- 带着验收记录换助手。记录由你保管，默认不写入磁盘。
+- **改要求**　只替换或取消你点名的那一条，其他任务继续保留。同一路径的文件保护沿用原来的基线。
+- **暂停和续做**　留下上次做到哪里、下一步要干什么。跟踪的文件变了，就先提醒复查。
+- **纠错提醒**　同一份记录里，如果又处理到以前报告失败的文件，助手能看到相应提醒。
+- **精简交接**　生成一条能发给另一个 AI 的短消息，优先显示 5 项待办，并标明其余数量。
 
-| 使用入口 | 安装包 |
+试试 **“用 AskSlice 续做自检”**。它只用虚构数据，演示改要求、暂停和换助手。需要自动复查时，请保留完整记录和当前文件。插件不会在后台保存对话。
+
+| 使用入口 | 下载附件 |
 | --- | --- |
-| 豆包「工作」等支持上传技能的客户端 | [AskSlice-Skill.zip](https://github.com/xl374/askslice/releases/download/v0.3.0/AskSlice-Skill.zip) |
-| 编程助手、本地 MCP | [AskSlice.zip](https://github.com/xl374/askslice/releases/download/v0.3.0/AskSlice.zip) |
+| 豆包「工作」等支持上传技能的客户端 | [AskSlice-Skill.zip](https://github.com/xl374/askslice/releases/download/v0.4.0/AskSlice-Skill.zip) |
+| 编程助手、本地 MCP | [AskSlice.zip](https://github.com/xl374/askslice/releases/download/v0.4.0/AskSlice.zip) |
 
-**升级提示**　更新技能或插件后新开对话。手动配置的本地 MCP 请把入口从 `mcp.cjs` 改为 `server.cjs`。旧入口和 HTTP 保留原有 10 个工具。新版文件验收需要本地 MCP 或支持 Node.js 20+ 的技能运行环境。
+本地 MCP 请使用 `server.cjs`。技能脚本需要 Node.js 20+。v0.4.0 可以读取 v0.3.0 的验收记录。使用变更或暂停功能后，完整记录需要新版打开。旧版仍可接收短消息。新版尚未在豆包账号中实测。
 
-**测试范围**　发送“用 AskSlice 验收自检”，预期看到“保护文件已变”和“记录过期”。v0.2.1 的豆包接力自检有通过记录，v0.3.0 的验收自检仍待豆包端确认。插件不会仅凭 AI 的描述判定测试、登录或发布成功。
+## Change the plan without losing your place
 
-## Review the work before calling it done
+Replace or cancel a requirement, keep the decision history and save one next step. AskSlice flags changes to watched text and brings up previous failures tied to the same files. A compact handoff lists up to five open items and counts the rest.
 
-Ask **“Use AskSlice to review every requirement, show the evidence and list outstanding work.”**
+Ask **“Run the AskSlice continuity self-check”** or run `node scripts/resume-demo.cjs` from the coding package. Keep the full private record for automatic rechecks. No background storage or cross-account sync.
 
-Use the skill ZIP for Agent Skills hosts or the coding ZIP for local MCP. The new `askslice_audit` tool checks selected text, flags drift against an earlier baseline and preserves attributed reports and lessons across handoffs. Reports remain unverified. A strict local mode can fail CI for unmet file conditions.
+Use the skill ZIP with a Node.js 20+ skill host or the full ZIP with local MCP via `server.cjs`. Classic MCP and HTTP retain their previous tool set. v0.3.0 records load directly. Edited or paused records need v0.4.0 or later. Earlier clients can read the short note. A live Doubao Work test is still pending.
 
-For manually configured local MCP, switch to `server.cjs`. Classic MCP and HTTP retain ten tools. The standalone audit needs a Node.js 20+ runner. Try **“Run the AskSlice audit self-check.”** The new audit has not been confirmed inside Doubao Work.
-
-[安装 / Install](https://github.com/xl374/askslice/blob/v0.3.0/docs/INSTALL.md) · [验收示例 / Examples](https://github.com/xl374/askslice/blob/v0.3.0/docs/AUDIT.md)
+[安装 / Install](https://github.com/xl374/askslice/blob/v0.4.0/docs/INSTALL.md) · [示例 / Examples](https://github.com/xl374/askslice/blob/v0.4.0/docs/AUDIT.md)

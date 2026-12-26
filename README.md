@@ -33,6 +33,14 @@ You can also run a sample review from an extracted plugin or a checkout with Nod
 node scripts/audit-demo.cjs
 ```
 
+## When the plan changes
+
+> Leave the version off the homepage after all. Desktop is checked. Pause here and give me a short handoff for the mobile download check.
+
+AskSlice keeps the decision in history and drops the old rule from the active review. The next assistant can pick up at the phone check. Bring the private record and current files for automatic comparisons. Records do not sync across accounts.
+
+Try **“Run the AskSlice continuity self-check”** or `node scripts/resume-demo.cjs`. [See the change and resume example](docs/AUDIT.md)
+
 ## I write code
 
 Download [AskSlice.zip](https://github.com/xl374/askslice/releases/latest/download/AskSlice.zip), extract it into its own folder and keep it there. With Node.js 20+ installed, run this inside the folder:
@@ -66,7 +74,7 @@ When resuming, provide the current files with the checkpoint. AskSlice flags cha
 
 If your client has an **Upload skill** option, upload [AskSlice-Skill.zip](https://github.com/xl374/askslice/releases/latest/download/AskSlice-Skill.zip) without unpacking it. After the security review, enable `askslice` and select it in a new task.
 
-Ask **“Run the AskSlice audit self-check.”** On synthetic data, expect a changed protected file and a stale report. The earlier handoff check passed in Doubao Work with v0.2.1. The v0.3.0 audit still needs confirmation there. [Import and troubleshooting](docs/INSTALL.md#doubao-work)
+Ask **“Run the AskSlice audit self-check.”** On synthetic data, expect a changed protected file and a stale report. The earlier handoff check passed in Doubao Work with v0.2.1. The v0.4.0 audit and continuity checks still need confirmation there. [Import and troubleshooting](docs/INSTALL.md#doubao-work)
 
 File checks require a host that can run the Node.js 20+ scripts or connect to the local MCP server. A host that only reads skill instructions can review visible text.
 

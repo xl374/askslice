@@ -105,6 +105,14 @@ async def exercise(channel, transport):
             assert again["matched"] == 1 and again["next"] == ["b"]
             review = await use("audit", record=start["record"], files=changed["files"])
             assert [row["status"] for row in review["rows"]] == ["changed", "stale"]
+            revised = await use("audit", record=start["record"], changes=[
+                {"id": "b", "reason": "用户改为手机验收", "replaceWith": {"id": "phone", "title": "手机验收"}}
+            ], progress={"id": "phone", "done": "准备好手机", "next": "打开首页"})
+            assert revised["next"] == ["phone"]
+            note = await use("audit", record=revised["record"], view="brief", language="zh")
+            assert "record" not in note and "执行测试" not in note["note"]
+            restored = await use("resume", note=note["note"])
+            assert "打开首页" in restored["next"]
         assert visited == names
         print(transport, init.protocolVersion, "passed", len(names), "tools, 2 prompts, drift and undo")
 

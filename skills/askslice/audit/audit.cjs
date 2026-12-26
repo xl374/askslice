@@ -1,4 +1,5 @@
 'use strict'
+const { resumeWork, compact } = require('./continuity.cjs')
 const { createHash } = require('node:crypto')
 const { validPath, validate } = require('../scripts/core.cjs')
 const format = 'AskSlice/audit/1'
@@ -241,7 +242,7 @@ function describe(r, zh) {
       return r.path + ' ' + JSON.stringify(r.keys) + ' = ' + JSON.stringify(r.value)
   }
 }
-function render(result, lang) {
+function render(result, lang, active) {
   const zh = lang === 'zh'
   const { rows, record, origin, matched } = result
   const scope = zh
@@ -272,7 +273,7 @@ function render(result, lang) {
       : 'Only listed predicates checked. External reports are unverified.',
   ]
   rows.forEach((row, i) => {
-    const info = [describe(record.requirements[i], zh)]
+    const info = [describe(active[i], zh)]
     if (row.baselineOrigin) info.push((zh ? '基线来源 ' : 'baseline source ') + row.baselineOrigin)
     if (row.source) info.push(row.source + ' / ' + row.outcome + ' / ' + row.detail)
     if (row.conflict)
@@ -289,18 +290,138 @@ function render(result, lang) {
     lines.push('[' + labels[lang][row.status] + '] ' + row.id + ' · ' + row.title)
     if (info.some(Boolean)) lines.push('  ' + info.filter(Boolean).join(' · '))
   })
+  for (const change of result.appliedChanges) {
+    const action = change.replacedBy
+      ? change.id + ' → ' + change.replacedBy
+      : (zh ? '已取消 ' : 'Cancelled ') + change.id
+    lines.push(action + ' · ' + change.reason)
+  }
+  if (!rows.length)
+    lines.push(zh ? '没有有效要求，不能判为通过。' : 'No active requirements. No passing verdict.')
+  for (const hint of result.reminders)
+    lines.push(
+      (zh ? '相同文件曾报告失败 · ' : 'Previous failure on a related file · ') +
+        hint.from +
+        ' → ' +
+        hint.id +
+        ' · ' +
+        hint.detail
+    )
+  if (record.progress)
+    lines.push(
+      (zh ? '上次进度 · ' : 'Last progress · ') + record.progress.id + ' · ' + record.progress.done
+    )
+  if (result.resume)
+    lines.push((zh ? '下一步 · ' : 'Next step · ') + result.resume.id + ' · ' + result.resume.next)
   for (const lesson of record.lessons) lines.push((zh ? '避免重犯 · ' : 'Remember · ') + lesson)
   if (result.next.length) lines.push((zh ? '待跟进 · ' : 'Follow up · ') + result.next.join(', '))
   return lines.join('\n')
 }
 
+const revisedFormat = 'AskSlice/audit/2'
+
+// All IDs, including retired ones, stay reserved. Only explicit decisions retire a rule.
+function revise(old, additions, changes) {
+  const previous = list(old.requirements).map(rule)
+  const requirements = [...previous]
+  const byId = new Map(previous.map((r) => [r.id, r]))
+  const retired = new Set()
+  const targets = new Set()
+  const history = []
+  function retire(id, reason, replacedBy) {
+    expect(byId.has(id) && !retired.has(id), 'Change needs an active ID from the previous record')
+    retired.add(id)
+    if (replacedBy !== null) {
+      expect(
+        byId.has(replacedBy) && !retired.has(replacedBy) && !targets.has(replacedBy),
+        'Invalid replacement history'
+      )
+      targets.add(replacedBy)
+    }
+    history.push({ id, reason: line(reason), replacedBy })
+  }
+  if (old.format === revisedFormat) {
+    for (const item of list(old.history)) {
+      object(item, ['id', 'reason', 'replacedBy'])
+      retire(item.id, item.reason, item.replacedBy)
+    }
+  }
+  const prior = new Set(previous.map((r) => r.id))
+  const updates = []
+  for (const change of list(changes)) {
+    object(change, ['id', 'reason', 'replaceWith', 'cancel'])
+    expect(prior.has(change.id), 'Use an ID from the previous record')
+    const cancel = own(change, 'cancel')
+    expect(
+      cancel ? change.cancel === true && !own(change, 'replaceWith') : own(change, 'replaceWith'),
+      'Specify either replaceWith or cancel:true'
+    )
+    let newId = null
+    if (!cancel) {
+      const replacement = rule(change.replaceWith)
+      expect(!byId.has(replacement.id), 'Replacement needs a new ID')
+      byId.set(replacement.id, replacement)
+      requirements.push(replacement)
+      newId = replacement.id
+    }
+    retire(change.id, change.reason, newId)
+    updates.push(history.at(-1))
+  }
+  requirements.push(...list(additions).map(rule))
+  list(requirements)
+  expect(requirements.length, 'Provide at least one requirement')
+  unique(requirements.map((r) => r.id))
+  const active = requirements.filter((r) => !retired.has(r.id))
+  return { previous, requirements, history, active, updates }
+}
+
+function bookmark(value, rules, files, previous = false) {
+  if (value === null) return null
+  object(value, ['id', 'done', 'next', ...(previous ? ['hashes'] : [])])
+  const rule = rules.get(value.id)
+  expect(rule, 'Progress needs an open, active requirement ID')
+  const paths = rule.watch ?? []
+  const hashes = previous
+    ? list(value.hashes, 12).map(stamp)
+    : paths.map((p) => {
+        expect(files.has(p), 'Supply watched files when saving progress')
+        return digest(files.get(p))
+      })
+  expect(hashes.length === paths.length, 'Incomplete progress fingerprints')
+  return { id: value.id, done: line(value.done), next: line(value.next), hashes }
+}
+
 // A record carries rules and attributed reports, never trusted verdicts or source bodies.
 function audit(input, local) {
-  object(input, ['requirements', 'record', 'files', 'reports', 'lessons', 'language'])
+  object(input, [
+    'requirements',
+    'record',
+    'files',
+    'reports',
+    'lessons',
+    'language',
+    'changes',
+    'progress',
+    'view',
+  ])
   const get = (k, d) => (own(input, k) ? input[k] : d)
   const old = get('record', { format, requirements: [], baselines: [], reports: [], lessons: [] })
-  object(old, ['format', 'requirements', 'baselines', 'reports', 'lessons'])
-  expect(old.format === format, 'Unsupported audit record')
+  const view = get('view', 'full')
+  expect(['full', 'brief'].includes(view), 'Use full or brief')
+  if (view === 'brief') {
+    expect(own(input, 'record'), 'A brief requires the saved record')
+    object(input, ['record', 'files', 'language', 'view'])
+  }
+  const v2 = old?.format === revisedFormat
+  object(old, [
+    'format',
+    'requirements',
+    'baselines',
+    'reports',
+    'lessons',
+    ...(v2 ? ['history', 'progress'] : []),
+  ])
+  expect(v2 || old.format === format, 'Unsupported audit record')
   const language = get('language', 'en')
   expect(language === 'en' || language === 'zh', 'Use en or zh')
   expect(!local || !own(input, 'files'), 'Choose only one input source')
@@ -313,11 +434,19 @@ function audit(input, local) {
   )
   const files = new Map(data.map((f) => [path(f.path), f.text]))
   const origin = local ? local.origin : own(input, 'files') ? 'inline' : 'none'
-  const previous = list(old.requirements).map(rule)
-  const requirements = list([...previous, ...list(get('requirements', [])).map(rule)])
-  expect(requirements.length, 'Provide at least one requirement')
-  const byId = new Map(requirements.map((r) => [r.id, r]))
-  unique(requirements.map((r) => r.id))
+  const {
+    previous,
+    requirements,
+    history,
+    active,
+    updates: changes,
+  } = revise(old, get('requirements', []), get('changes', []))
+  const byId = new Map(active.map((r) => [r.id, r]))
+  const oldProgress = v2
+    ? bookmark(old.progress, new Map(previous.map((r) => [r.id, r])), files, true)
+    : null
+  if (oldProgress)
+    expect(!old.history.some((h) => h.id === oldProgress.id), 'Retired progress in record')
   const baselines = new Map()
   for (const b of list(old.baselines)) {
     object(b, ['id', 'hash', 'origin'])
@@ -331,6 +460,15 @@ function audit(input, local) {
     previous.filter((r) => r.kind === 'unchanged').length === baselines.size,
     'Missing original baseline'
   )
+  // Rewording or re-adding protection must not bless an edited file as its own original.
+  const originals = new Map()
+  for (const r of previous) {
+    if (r.kind === 'unchanged' && !originals.has(r.path)) originals.set(r.path, baselines.get(r.id))
+  }
+  for (const r of active) {
+    if (r.kind === 'unchanged' && !baselines.has(r.id) && originals.has(r.path))
+      baselines.set(r.id, { ...originals.get(r.path), id: r.id })
+  }
   const reports = list(old.reports, 300).map((e) =>
     reportFor(
       previous.find((r) => r.id === e?.id),
@@ -347,7 +485,7 @@ function audit(input, local) {
     ...new Set([...list(old.lessons, 30), ...list(get('lessons', []), 30)].map((s) => line(s))),
   ]
   list(lessons, 30)
-  const rows = requirements.map((r) =>
+  const rows = active.map((r) =>
     evaluate(
       r,
       files,
@@ -360,9 +498,38 @@ function audit(input, local) {
     baselines.size === requirements.filter((r) => r.kind === 'unchanged').length,
     'Select protected files before starting an unchanged check'
   )
-  const record = { format, requirements, baselines: [...baselines.values()], reports, lessons }
   const next = rows.filter((r) => r.status !== 'matched').map((r) => r.id)
-  const result = { language, origin, matched: rows.length - next.length, rows, next, record }
-  return { ...result, summary: render(result, language) }
+  const progress = own(input, 'progress')
+    ? bookmark(input.progress, new Map(next.map((id) => [id, byId.get(id)])), files)
+    : oldProgress && next.includes(oldProgress.id)
+      ? oldProgress
+      : null
+  const extended = v2 || history.length > 0 || progress !== null
+  const record = {
+    format: extended ? revisedFormat : format,
+    requirements,
+    baselines: [...baselines.values()],
+    reports,
+    lessons,
+    ...(extended ? { history, progress } : {}),
+  }
+  const result = {
+    language,
+    origin,
+    matched: rows.length - next.length,
+    rows,
+    next,
+    record,
+    appliedChanges: changes,
+  }
+  let drift = null
+  if (progress && progress.hashes.length) {
+    const paths = byId.get(progress.id).watch
+    if (paths.some((p) => !files.has(p))) drift = 'missing'
+    else if (paths.some((p, i) => digest(files.get(p)) !== progress.hashes[i])) drift = 'stale'
+  }
+  Object.assign(result, resumeWork(result, active, drift))
+  if (view === 'brief') return compact(result, labels[language])
+  return { ...result, summary: render(result, language, active) }
 }
 module.exports = { audit, kinds, sources, outcomes }

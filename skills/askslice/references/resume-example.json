@@ -1,0 +1,38 @@
+{
+  "start": {
+    "language": "zh",
+    "requirements": [
+      {
+        "id": "show",
+        "title": "首页写上版本号",
+        "kind": "contains",
+        "path": "README.md",
+        "value": "v1.0"
+      },
+      { "id": "mobile", "title": "在手机上检查下载按钮" }
+    ],
+    "files": [{ "path": "README.md", "text": "AskSlice v1.0" }]
+  },
+  "update": {
+    "language": "zh",
+    "changes": [
+      {
+        "id": "show",
+        "reason": "用户要求首页只保留项目名",
+        "replaceWith": {
+          "id": "hide",
+          "title": "首页不显示版本号",
+          "kind": "excludes",
+          "path": "README.md",
+          "value": "v1.0"
+        }
+      }
+    ],
+    "progress": {
+      "id": "mobile",
+      "done": "电脑端已检查",
+      "next": "在手机上点一次下载按钮，确认能拿到安装包。"
+    },
+    "files": [{ "path": "README.md", "text": "AskSlice" }]
+  }
+}

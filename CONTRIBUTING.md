@@ -12,6 +12,7 @@ npx --yes prettier@3 --check "**/*.json"
 npm test
 node scripts/demo.cjs
 node scripts/audit-demo.cjs
+node scripts/resume-demo.cjs
 ```
 
 Change the version in `package.json` only. Sync updates the five manifests, the version in `skills/askslice/SKILL.md`, the root skill with rebased links and both tool schemas. Edit the guide in `skills/askslice/SKILL.md`. Keep `skills/askslice/LICENSE` identical to `LICENSE` so clients that install the skill alone also receive the MIT license.

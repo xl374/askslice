@@ -128,6 +128,49 @@ class SkillPackage(unittest.TestCase):
         invoke(spec, 2)
         invoke({**spec, "files": []}, 2, "--files", sample.name)
 
+    def test_change_and_resume_in_three_separate_processes(self):
+        def invoke(data, *args):
+            return json.loads(subprocess.check_output(
+                ["node", str(self.folder / "audit/run.cjs"), *args],
+                input=json.dumps(data).encode(), timeout=15, cwd=self.folder.parent,
+            ))
+
+        example = json.loads((self.folder / "references/resume-example.json").read_bytes())
+        before = invoke(example["start"])
+        after = invoke({**example["update"], "record": before["record"]})
+        self.assertEqual(after["next"], ["mobile"])
+        self.assertEqual(after["matched"], 1)
+        self.assertEqual(after["record"]["history"][0]["replacedBy"], "hide")
+        note = invoke({"record": after["record"], "language": "zh", "files": example["update"]["files"]}, "--brief")
+        self.assertNotIn("record", note)
+        self.assertIn("首页不显示版本号", note["note"])
+        self.assertNotIn("首页写上版本号", note["note"])
+        restored = self.call("resume", note=note["note"])
+        self.assertIn(example["update"]["progress"]["next"], restored["next"])
+
+    def test_strict_resume_with_a_revised_protection_check(self):
+        def check(data, *args):
+            proc = subprocess.run(["node", str(self.folder / "audit/run.cjs"), *args],
+                                  input=json.dumps(data).encode(), capture_output=True,
+                                  timeout=15, cwd=self.folder.parent)
+            return proc.returncode, json.loads(proc.stdout)
+
+        sample = self.folder.parent / "protected.txt"
+        sample.write_text("original", encoding="utf8")
+        lock = {"id": "p", "title": "keep file", "kind": "unchanged", "path": sample.name}
+        code, before = check({"requirements": [lock]}, "--files", sample.name)
+        self.assertEqual(code, 0)
+        sample.write_text("changed", encoding="utf8")
+        code, after = check({"record": before["record"], "changes": [
+            {"id": "p", "replaceWith": {**lock, "id": "p2"}, "reason": "rephrase"}
+        ]}, "--strict", "--files", sample.name)
+        self.assertEqual(code, 1)
+        self.assertEqual(after["rows"][0]["status"], "changed")
+        sample.write_text("original", encoding="utf8")
+        code, restored = check(after, "--strict", "--resume", "--files", sample.name)
+        self.assertEqual(code, 0)
+        self.assertEqual(restored["matched"], 1)
+
     def test_review_apply_zip_round_trip_and_undo(self):
         example = json.loads((self.folder / "references/example.json").read_bytes())
         files = example["arguments"]["files"]

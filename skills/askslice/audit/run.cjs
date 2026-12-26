@@ -6,22 +6,28 @@ const { readFileSync } = require('node:fs')
 function run(args, input) {
   const strict = args[0] === '--strict'
   if (strict) args = args.slice(1)
+  const brief = args[0] === '--brief'
+  if (brief) args = args.slice(1)
   const resume = args[0] === '--resume'
   if (resume) {
     args = args.slice(1)
     if (
       !input?.record ||
-      ['files', 'reports', 'requirements', 'lessons'].some((k) => Object.hasOwn(input, k))
+      ['files', 'reports', 'requirements', 'lessons', 'progress', 'changes', 'view'].some((k) =>
+        Object.hasOwn(input, k)
+      )
     )
       throw Error('Expected a previous audit result')
     input = { record: input.record, language: input.language ?? 'en' }
   }
+  if (brief) input = { ...input, view: 'brief' }
+  if (strict && input?.view === 'brief') throw Error('Use a full result for strict checks')
   if (args.length && (args[0] !== '--files' || args.length < 2))
-    throw Error('Expected [--strict] [--resume] [--files file ...]')
+    throw Error('Expected [--strict | --brief] [--resume] [--files file ...]')
   const local = args.length ? { ...selected(args.slice(1)), origin: 'local' } : undefined
   if (strict && !local) throw Error('--strict requires --files with local text')
   const result = audit(input, local)
-  return { result, code: strict && result.next.length ? 1 : 0 }
+  return { result, code: strict && (!result.rows.length || result.next.length) ? 1 : 0 }
 }
 if (require.main === module) {
   try {

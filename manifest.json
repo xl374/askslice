@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "askslice",
   "display_name": "AskSlice",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Review requirements against files, flag stale claims and hand unfinished work to another AI.",
   "author": {
     "name": "AskSlice contributors"

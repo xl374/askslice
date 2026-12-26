@@ -3,6 +3,19 @@
 All notable changes to AskSlice are documented here, following
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.4.0] - Unreleased
+
+### Added
+
+- Explicit replacement and cancellation with reasons and retained history. Current reviews evaluate only active requirements.
+- A pause point with a suggested next step and reminders from past failures linked by file path.
+- A read-only brief that can be pasted into another assistant, plus an offline continuity demo and standalone skill check.
+
+### Changed
+
+- Existing v0.3.0 audit records are accepted. Records with history or a bookmark use format 2. Earlier clients can still read short handoff notes.
+- Re-adding protection for the same path retains the original baseline. An empty active review cannot pass strict mode.
+
 ## [0.3.0] - 2026-12-24
 
 ### Added
@@ -41,6 +54,7 @@ All notable changes to AskSlice are documented here, following
 
 - The release process now synchronizes versions from `package.json` and builds `AskSlice.zip` from tracked files for a version tag.
 
+[0.4.0]: https://github.com/xl374/askslice/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/xl374/askslice/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/xl374/askslice/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/xl374/askslice/releases/tag/v0.2.0

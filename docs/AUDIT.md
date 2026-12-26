@@ -20,6 +20,41 @@
 
 **用 AskSlice 验收自检** 用虚构文本检查两种情况，应识别出“保护文件已变”和“记录过期”。工具不可用时，只能按可见文字核对。单独的“用 AskSlice 自检”仍检查旧版接力功能。
 
+## 改主意后，怎样接着做？
+
+同一个对话里，你可以直接说：
+
+> 刚才说要在首页显示版本号，现在改为不显示。手机端的检查仍然要做。
+
+> 先停一下，电脑端我看过了，下次从手机上的下载按钮开始。给我一条精简交接。
+
+助手用同一份记录更新验收清单。旧要求和变更原因保留在历史里，新要求用当前文件重新检查。改写同一个文件的保护要求，仍然和最初的文本比。取消全部要求也不会让严格检查通过。
+
+每份记录可以保留一个暂停位置。任务被替换、取消或文件条件符合后，对应的暂停位置会清除。保存了跟踪文件的任务如果在暂停期间发生变化，会优先提示重新检查。相同路径上曾经收到的失败报告可能作为提醒再次出现，不能证明现在仍有问题。
+
+换新对话时可以粘贴短消息。想自动比对文件，仍需带上完整记录和当前文件。记录只存在于助手保留的上下文或你另外保存的副本里。突然关闭对话，未保存的进度无法找回。
+
+用 **“用 AskSlice 续做自检”** 试试，或者在完整插件目录运行 `node scripts/resume-demo.cjs --zh`。示例只模拟一次需求调整，不会访问你的项目或真的向手机下载文件。
+
+## Change a requirement and resume a review
+
+Run `node scripts/resume-demo.cjs` from the coding package. The [sample inputs](../skills/askslice/references/resume-example.json) work with the same audit tool in both packages.
+
+1. Call `askslice_audit` with the sample's `start` object.
+2. Send its `record` with the fields from `update`. The old `show` rule moves to history. Only `hide` and `mobile` are evaluated. The title and predicate for `hide` reflect the new instruction. The sample matches one file condition and leaves the phone check open.
+3. Use the newest record, current files and `view: "brief"` for a concise note. Pass the note to `askslice_resume` in another assistant. For automatic comparisons use the full record with `askslice_audit` and current files instead.
+
+### Inputs and safeguards
+
+- `changes` accepts an array. Each item targets an active ID from the preceding record. Provide a short `reason` and exactly one of `replaceWith` (a rule with an unused ID) or `cancel: true`. To cancel a check, for example, use `{"id":"mobile","reason":"User dropped phone support","cancel":true}` inside that array. Never infer cancellation from a failed test. Adding a conflicting rule alone keeps both rules active.
+- The full record retains all rules, including retired ones. Use `rows` for the current checklist, `appliedChanges` for this call and `record.history` for past decisions. A replacement never inherits a passing report. Reusing the same protected path keeps its original text fingerprint. The 100-rule limit includes history.
+- `progress` is one bookmark with `id`, `done` and `next`. Use an open item and supply its watched files. Use `null` to clear it. Resume with the latest full record. The returned `resume` prioritizes changed protected files and substitutes a recheck for unsafe saved steps. No background process watches edits or saves data.
+- `reminders` contains up to three distinct historical failure details linked by exact shared file paths in this record. The host should review their relevance. There is no account-wide memory or semantic matching.
+- `view: "brief"` is read-only. Supply only the record, language and current files. The note contains at most five open items, reports how many more remain, and keeps selected protections, revised constraints, recent lessons and relevant warnings. The normal handoff filter runs on this text. Review it manually before sharing. Keep the full private record to avoid losing history.
+- `AskSlice/audit/1` from v0.3.0 is accepted directly. Using a change or bookmark produces `AskSlice/audit/2`, which needs v0.4.0 or later. Old clients can read the plain handoff note. Keep the old record if you need to downgrade.
+
+For CLI use, `node skills/askslice/audit/run.cjs --brief --resume --files README.md < last-result.json` reads an earlier full result and returns the note in JSON. Omit `--resume` for a direct arguments object. Brief output is incompatible with strict mode. Keep saved results private and use only trusted file selections.
+
 ## For assistants and integrators
 
 Ask “Use AskSlice to review each requirement. Mark what was checked, what was only reported and what still needs work.” The assistant turns the user's current instructions into rules. Review the mapping yourself. Unlisted requirements cannot be detected. Use stable IDs, and separate observable file facts from behavioral goals.
@@ -78,7 +113,7 @@ node skills/askslice/audit/run.cjs --files LICENSE < plan.json > before.json
 node skills/askslice/audit/run.cjs --strict --resume --files LICENSE < before.json
 ```
 
-Use a private, new output path. The shell writes this file only at your request. Protect the plan and original result from edits. Without `--strict`, exit 0 means the audit ran. With `--strict`, only explicit local files are accepted and every row must match for exit 0. Exit 1 means unresolved items (including manual claims or initial baselines). Exit 2 indicates invalid input or a read error. Keep behavioral tests separate. A user-controlled plan or modified record cannot be a trusted CI policy.
+Use a private, new output path. The shell writes this file only at your request. Protect the plan and original result from edits. Without `--strict`, exit 0 means the audit ran. With `--strict`, only explicit local files are accepted and there must be at least one active row and all active rows must match for exit 0. Exit 1 means unresolved items (including manual claims or initial baselines). Exit 2 indicates invalid input or a read error. Keep behavioral tests separate. A user-controlled plan or modified record cannot be a trusted CI policy.
 
 ### Trust boundary
 

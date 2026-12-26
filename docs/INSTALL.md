@@ -24,7 +24,8 @@ Both archives contain the same skill. A skill importer needs the single root `SK
 3. 等待平台安全检测完成，按平台提示启用 `askslice`。如果已有同名技能，先核对来源并备份自己的修改，再决定是否替换。
 4. 新建工作任务，选中 `askslice`，发送 **用 AskSlice 自检**。自检只使用虚构的 `sample.txt`。它不会要求查看项目、上传真实文件或提供密钥。
 5. v0.3.0 新增 **用 AskSlice 验收自检**。另发这句话，预期识别“保护文件已变”和“记录过期”。旧版自检通过不能证明新版验收成功。
-6. 试一次交接。发送 **用 AskSlice 接力。我要写一句实习经历，只参与了访谈，别写成项目负责人。下一步压缩到 30 字以内。** 接力条应保留角色限制和下一步。把它粘到新任务，检查助手是否按要求继续。
+6. v0.4.0 可以发送 **用 AskSlice 续做自检**。预期旧要求退出验收，新要求符合，手机检查仍保留，短消息能恢复下一步。
+7. 试一次交接。发送 **用 AskSlice 接力。我要写一句实习经历，只参与了访谈，别写成项目负责人。下一步压缩到 30 字以内。** 接力条应保留角色限制和下一步。把它粘到新任务，检查助手是否按要求继续。
 
 | 现象 | 如何判断和处理 |
 | --- | --- |
@@ -44,7 +45,7 @@ Where a client offers **Upload skill**, use the **AskSlice-Skill.zip** asset. If
 
 Ask **“Run the AskSlice self-check.”** The skill uses a synthetic file named `sample.txt`. A working file check reports `stale` after the text changes from A to B. The skill can still prepare a text handoff without script access. File checks need registered AskSlice tools or permission to run the included scripts with Node.js 20+. Uploading a skill does not grant local file access or register an MCP server.
 
-The v0.2.1 Doubao Work handoff self-check was reported successful on 2026-12-20. The new v0.3.0 audit still needs a signed-in host test. If a step fails, include the client, version, selected asset, failing step and sanitized error text in [the issue](https://github.com/xl374/askslice/issues/1).
+The v0.2.1 Doubao Work handoff self-check was reported successful on 2026-12-20. The v0.4.0 audit and continuity features still need a signed-in host test. If a step fails, include the client, version, selected asset, failing step and sanitized error text in [the issue](https://github.com/xl374/askslice/issues/1).
 
 ## Install from the same folder
 
@@ -60,7 +61,7 @@ Make sure this is the directory you intended to trust. The clients can run plugi
 
 ## Verification
 
-The client installation checks below cover the earlier plugin. For v0.3.0, test the audit separately with the [audit self-check](AUDIT.md).
+The client installation checks below cover the earlier plugin. For v0.4.0, test the audit separately with the [audit self-check](AUDIT.md).
 
 | Client or protocol | What was checked in isolated Linux environments |
 | --- | --- |
